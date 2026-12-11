@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>왕초보 영어 문법 복습 노트 - 핵심 패턴 30선</title>
+    <title>왕초보 영어 문법 복습 노트 - 핵심 패턴 37선</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Pretendard & Inter -->
@@ -572,6 +572,59 @@
                         explanation: '정답은 little! [a little + 형용사]는 "조금 ~한"이라는 뜻입니다.'
                     }
                 ]
+            },
+            {
+                id: 'lesson-32-present-simple',
+                title: '32강. [시제] 현재시제 (평소 습관·변하지 않는 사실)',
+                sentence: 'I drink a cup of warm coffee every morning.',
+                literalMeaning: '나는 매일 아침 따뜻한 커피 한 잔을 마신다.',
+                naturalMeaning: '저는 매일 아침 따뜻한 커피 한 잔을 마셔요.',
+                words: [
+                    { word: 'I drink', meaning: '나는 마신다', desc: '주어가 I/You/We/They면 동사원형' },
+                    { word: 'a cup of', meaning: '한 잔의', desc: '액체를 세는 단위 표현' },
+                    { word: 'warm coffee', meaning: '따뜻한 커피', desc: '형용사 + 명사' },
+                    { word: 'every morning', meaning: '매일 아침', desc: '현재시제의 단골 시간 표현 (습관)' }
+                ],
+                chunks: [
+                    { en: 'I drink', ko: '나는 마신다' },
+                    { en: 'a cup of warm coffee', ko: '따뜻한 커피 한 잔을' },
+                    { en: 'every morning.', ko: '매일 아침마다.' }
+                ],
+                chunkSummary: '나는 마신다 / 따뜻한 커피 한 잔을 / 매일 아침 → 지금 당장 마시는 중이 아니라 "평소 매일 반복하는 습관"을 말할 때 현재시제를 써요!',
+                grammarPoints: [
+                    {
+                        title: '① 현재시제는 언제 쓸까? (습관 · 반복 · 일반적 사실)',
+                        content: '현재시제는 지금 눈앞에서 일어나는 동작보다 **어제도, 오늘도, 내일도 반복되는 습관이나 변하지 않는 사실**을 말할 때 사용해요.\n• I exercise three times a week. (나는 일주일에 세 번 운동한다.)\n• Water boils at 100 degrees. (물은 100도에서 끓는다.)'
+                    },
+                    {
+                        title: '② 3인칭 단수 주어(He, She, It)일 때는 동사에 -s / -es!',
+                        content: '• I drink coffee. (나는 커피를 마신다.)\n• She drinks coffee. (그녀는 커피를 마신다.)\n• He goes to work by bus. (그는 버스로 출근한다.)'
+                    }
+                ],
+                structure: [
+                    { role: '주어 + 현재동사', en: 'I drink', ko: '나는 마신다' },
+                    { role: '목적어', en: 'a cup of warm coffee', ko: '따뜻한 커피 한 잔을' },
+                    { role: '반복 시간 부사구', en: 'every morning.', ko: '매일 아침.' }
+                ],
+                keyPattern: {
+                    formula: '[주어] + [동사원형 / 동사-s] + every day (morning).',
+                    desc: '평소 루틴, 취미, 직업, 변하지 않는 진리를 말할 때는 무조건 현재시제를 사용합니다!'
+                },
+                examples: [
+                    { en: 'I drink a cup of warm coffee every morning.', ko: '저는 매일 아침 따뜻한 커피 한 잔을 마셔요.' },
+                    { en: 'She walks her dog every evening.', ko: '그녀는 매일 저녁 반려견을 산책시켜요.' },
+                    { en: 'The sun rises in the east.', ko: '태양은 동쪽에서 뜹니다.' },
+                    { en: 'We usually have dinner at 7 PM.', ko: '우리는 보통 저녁 7시에 저녁을 먹어요.' }
+                ],
+                quizzes: [
+                    {
+                        question: '빈칸에 알맞은 동사 형태는? "She ______ coffee every morning."',
+                        hint: '힌트: 주어가 3인칭 단수(She)이고 매일 반복되는 습관이에요.',
+                        options: ['drink', 'drinks', 'drinking'],
+                        answerIndex: 1,
+                        explanation: '정답은 drinks! 현재시제에서 주어가 3인칭 단수(He/She/It)일 때는 동사에 -s를 붙입니다.'
+                    }
+                ]
             }
         ];
 
@@ -591,8 +644,10 @@
                         const customUserLessons = parsedSaved.filter(item => !initialIds.has(item.id) && item.id !== 'lesson-31');
                         lessons = [...initialLessons, ...customUserLessons];
                     } else {
-                        // lessons.js가 없는 미리보기 환경에서는 기존 로컬 스토리지 전체 문장을 유지
-                        lessons = parsedSaved;
+                        // lessons.js가 없는 미리보기 환경에서는 기존 로컬 스토리지 전체 문장을 유지하되 신규 강의 병합
+                        const savedIds = new Set(parsedSaved.map(item => item.id));
+                        const newFallbacks = fallbackLessons.filter(item => !savedIds.has(item.id));
+                        lessons = [...parsedSaved, ...newFallbacks];
                     }
                 } else {
                     lessons = [...initialLessons];
@@ -608,8 +663,8 @@
             lessons = [...fallbackLessons];
         }
 
-        // 1강(가장 쉬운 왕초보 기초 패턴)부터 순서대로 시작하도록 기본 선택 설정
-        let currentLesson = lessons[0];
+        // 방금 추가한 31강(과거완료)을 바로 확인할 수 있도록 기본 선택 설정
+        let currentLesson = lessons.find(l => l.id === 'lesson-31-past-perfect') || lessons[0];
         let isBlindWords = false;
         let currentCardIndex = 0;
 
