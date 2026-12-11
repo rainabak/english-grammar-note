@@ -2122,5 +2122,499 @@ window.INITIAL_LESSONS = [
                 explanation: '완벽해요! 내가 기대했던 것보다 더 시끄럽다는 완곡한 평가 표현입니다.'
             }
         ]
+    },
+
+    // [신규 추가: 31강] 과거완료 (had + 과거분사)
+    {
+        id: 'lesson-31-past-perfect',
+        title: '31강. [시제] 과거완료 had + p.p. (더 먼저 일어난 과거)',
+        sentence: 'When I arrived at the station, the train had already left.',
+        literalMeaning: '내가 역에 도착했을 때, 그 기차는 이미 떠나버린 상태였다.',
+        naturalMeaning: '내가 역에 도착했을 때, 기차는 이미 떠난 뒤였어요.',
+        words: [
+            { word: 'When I arrived', meaning: '내가 도착했을 때', desc: '기준이 되는 과거 시점 (과거시제)' },
+            { word: 'at the station,', meaning: '역에', desc: '장소를 나타내는 전치사구' },
+            { word: 'the train', meaning: '그 기차는', desc: '주절의 주어' },
+            { word: 'had already left', meaning: '이미 떠나버렸었다', desc: 'had + p.p. (도착보다 먼저 일어난 과거완료!)' }
+        ],
+        chunks: [
+            { en: 'When I arrived', ko: '내가 도착했을 때 (과거)' },
+            { en: 'at the station,', ko: '역에,' },
+            { en: 'the train had already left.', ko: '기차는 이미 떠난 뒤였어요. (대과거)' }
+        ],
+        chunkSummary: '내가 역에 도착했을 때(과거) / 기차는 이미 떠나버렸다(그보다 더 이전 과거) → 과거의 두 사건 중 어느 일이 먼저 일어났는지 순서를 정확히 보여줍니다!',
+        grammarPoints: [
+            {
+                title: '① 과거완료란? (had + 과거분사 p.p.)',
+                content: '과거의 두 가지 사건 중 **"어떤 일이 더 먼저 일어났는지"** 시간 순서를 명확히 알려줄 때 쓰는 시제예요. 주어가 I, He, They 무엇이든 상관없이 무조건 **had + p.p.** 형태를 씁니다!\n• 사건 ① (더 먼저): 기차가 떠남 → had left\n• 사건 ② (나중): 내가 역에 도착함 → arrived'
+            },
+            {
+                title: '② 단골 짝꿍 부사: already(이미), just(막), never(한 번도 ~않았다)',
+                content: '• The movie had already started when we got there. (우리가 거기 도착했을 때 영화는 이미 시작했었다.)\n• I realized I had left my wallet at home. (나는 지갑을 집에 두고 왔다는 것을 깨달았다.)\n• She had never seen snow before she visited Korea. (그녀는 한국에 오기 전까지 눈을 본 적이 없었다.)'
+            },
+            {
+                title: '③ 단순과거(left) vs 과거완료(had left) 차이',
+                content: '단순과거만 두 번 쓰면 동시에 일어난 것처럼 들리지만, **had + p.p.**를 쓰면 "도착하기 전부터 이미 기차가 없었음"을 원어민처럼 정확히 전달할 수 있어요.'
+            }
+        ],
+        structure: [
+            { role: '나중 과거 (기준 시점)', en: 'When I arrived at the station,', ko: '내가 역에 도착했을 때 (과거 2)' },
+            { role: '더 먼저 일어난 과거 (대과거)', en: 'the train had already left.', ko: '기차는 이미 떠난 뒤였다 (과거 1)' }
+        ],
+        keyPattern: {
+            formula: 'When [과거시제 문장], [주어] had already + [과거분사 p.p.].',
+            desc: '⭐ 꼭 기억할 과거완료 핵심 3가지:\n1. 형태: 주어 상관없이 had + 과거분사(p.p.)\n2. 의미: 과거보다 더 먼저 일어난 일(대과거) 표현\n3. 실전 팁: I realized I had forgotten ~ (내가 ~를 깜빡했다는 걸 깨달았다) 패턴도 회화에서 정말 자주 써요!'
+        },
+        examples: [
+            { en: 'When I arrived at the station, the train had already left.', ko: '내가 역에 도착했을 때, 기차는 이미 떠난 뒤였어요.' },
+            { en: 'The movie had already started when we got to the theater.', ko: '우리가 극장에 도착했을 때 영화는 이미 시작했었어요.' },
+            { en: 'I realized that I had left my phone at home.', ko: '나는 휴대폰을 집에 두고 왔다는 것을 깨달았어요.' },
+            { en: 'She had never tried Korean food before she came to Seoul.', ko: '그녀는 서울에 오기 전에는 한국 음식을 먹어 본 적이 없었어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "When I arrived at the station, the train had already ______." (기차는 이미 떠난 뒤였다)',
+                hint: '힌트: 과거완료는 [had + 과거분사(p.p.)] 형태예요. leave의 과거분사는?',
+                options: ['leave', 'left', 'leaving'],
+                answerIndex: 1,
+                explanation: '정답은 left! leave - left - left이므로 had already left가 됩니다.'
+            },
+            {
+                question: '다음 문장에서 시간상 가장 먼저 일어난 사건은? "I realized I had forgotten my umbrella."',
+                hint: '힌트: realized(깨달았다)와 had forgotten(잊어버렸다)의 시제를 비교해 보세요.',
+                options: ['우산을 두고 온 것 (had forgotten)', '우산이 없다는 걸 깨달은 것 (realized)', '두 사건이 동시에 일어났다.'],
+                answerIndex: 0,
+                explanation: '정답! 과거완료(had forgotten)로 쓰인 "우산을 두고 온 것"이 깨달은 시점보다 더 먼저 일어난 일입니다.'
+            },
+            {
+                question: '"그녀는 한국에 오기 전까지 눈을 한 번도 본 적이 없었다."를 영어로 바르게 옮긴 것은?',
+                hint: '힌트: 과거 이전까지의 경험을 부정할 때는 [had never + p.p.]를 써요.',
+                options: ['She had never seen snow before she came to Korea.', 'She has never saw snow before she came to Korea.', 'She never see snow before she came to Korea.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 과거 시점(came)보다 이전의 경험이므로 과거완료 부정형 [had never seen]을 사용합니다.'
+            }
+        ]
+    },
+
+    // [신규 추가: 32~37강] 영어 6대 핵심 시제 마스터
+    {
+        id: 'lesson-32-present-simple',
+        title: '32강. [시제] 현재시제 (평소 습관·변하지 않는 사실)',
+        sentence: 'I drink a cup of warm coffee every morning.',
+        literalMeaning: '나는 매일 아침 따뜻한 커피 한 잔을 마신다.',
+        naturalMeaning: '저는 매일 아침 따뜻한 커피 한 잔을 마셔요.',
+        words: [
+            { word: 'I drink', meaning: '나는 마신다', desc: '주어가 I/You/We/They면 동사원형' },
+            { word: 'a cup of', meaning: '한 잔의', desc: '액체를 세는 단위 표현' },
+            { word: 'warm coffee', meaning: '따뜻한 커피', desc: '형용사 + 명사' },
+            { word: 'every morning', meaning: '매일 아침', desc: '현재시제의 단골 시간 표현 (습관)' }
+        ],
+        chunks: [
+            { en: 'I drink', ko: '나는 마신다' },
+            { en: 'a cup of warm coffee', ko: '따뜻한 커피 한 잔을' },
+            { en: 'every morning.', ko: '매일 아침마다.' }
+        ],
+        chunkSummary: '나는 마신다 / 따뜻한 커피 한 잔을 / 매일 아침 → 지금 당장 마시는 중이 아니라 "평소 매일 반복하는 습관"을 말할 때 현재시제를 써요!',
+        grammarPoints: [
+            {
+                title: '① 현재시제는 언제 쓸까? (습관 · 반복 · 일반적 사실)',
+                content: '현재시제는 지금 눈앞에서 일어나는 동작보다 **어제도, 오늘도, 내일도 반복되는 습관이나 변하지 않는 사실**을 말할 때 사용해요.\n• I exercise three times a week. (나는 일주일에 세 번 운동한다.)\n• Water boils at 100 degrees. (물은 100도에서 끓는다.)'
+            },
+            {
+                title: '② 3인칭 단수 주어(He, She, It)일 때는 동사에 -s / -es!',
+                content: '• I drink coffee. (나는 커피를 마신다.)\n• She drinks coffee. (그녀는 커피를 마신다.)\n• He goes to work by bus. (그는 버스로 출근한다.)'
+            },
+            {
+                title: '③ 단골 짝꿍 부사: always, usually, often, every day',
+                content: '빈도부사(always 항상, usually 보통, often 자주)나 every day(매일)가 보이면 현재시제를 씁니다.'
+            }
+        ],
+        structure: [
+            { role: '주어 + 현재동사', en: 'I drink', ko: '나는 마신다' },
+            { role: '목적어', en: 'a cup of warm coffee', ko: '따뜻한 커피 한 잔을' },
+            { role: '반복 시간 부사구', en: 'every morning.', ko: '매일 아침.' }
+        ],
+        keyPattern: {
+            formula: '[주어] + [동사원형 / 동사-s] + every day (morning).',
+            desc: '⭐ 현재시제 핵심 포인트: 평소 루틴, 취미, 직업, 변하지 않는 과학적 사실을 말할 때 사용하며, 3인칭 단수 주어(He/She/It) 뒤에는 동사에 -s를 꼭 붙여요!'
+        },
+        examples: [
+            { en: 'I drink a cup of warm coffee every morning.', ko: '저는 매일 아침 따뜻한 커피 한 잔을 마셔요.' },
+            { en: 'She walks her dog every evening.', ko: '그녀는 매일 저녁 반려견을 산책시켜요.' },
+            { en: 'The sun rises in the east.', ko: '태양은 동쪽에서 뜹니다.' },
+            { en: 'We usually have dinner at 7 PM.', ko: '우리는 보통 저녁 7시에 저녁을 먹어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "She ______ coffee every morning."',
+                hint: '힌트: 주어가 3인칭 단수(She)이고 매일 반복되는 습관이에요.',
+                options: ['drink', 'drinks', 'drinking'],
+                answerIndex: 1,
+                explanation: '정답은 drinks! 현재시제에서 주어가 3인칭 단수(He/She/It)일 때는 동사에 -s를 붙입니다.'
+            },
+            {
+                question: '다음 중 현재시제를 사용하는 상황으로 가장 알맞은 것은?',
+                hint: '힌트: 현재시제의 핵심 쓰임을 떠올려 보세요.',
+                options: ['평소 반복되는 습관이나 변하지 않는 사실', '어제 이미 끝난 일', '내일 일어날 미래의 계획'],
+                answerIndex: 0,
+                explanation: '정답! 현재시제는 매일 반복되는 습관이나 일반적 진리를 표현할 때 사용합니다.'
+            },
+            {
+                question: '"그는 버스로 출근한다."를 영어로 바르게 옮긴 것은?',
+                hint: '힌트: go의 3인칭 단수형은 goes예요.',
+                options: ['He goes to work by bus.', 'He go to work by bus.', 'He going to work by bus.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 3인칭 단수 주어 He에 맞춰 goes를 씁니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-33-past-simple',
+        title: '33강. [시제] 과거시제 (이미 끝난 과거의 사건·상태)',
+        sentence: 'I watched a great movie with my family last night.',
+        literalMeaning: '나는 어젯밤에 내 가족과 함께 멋진 영화를 보았다.',
+        naturalMeaning: '어젯밤에 가족들과 정말 재미있는 영화를 봤어요.',
+        words: [
+            { word: 'I watched', meaning: '나는 보았다', desc: 'watch(보다) + ed (과거형)' },
+            { word: 'a great movie', meaning: '멋진 영화 한 편을', desc: '목적어' },
+            { word: 'with my family', meaning: '내 가족과 함께', desc: 'with + 사람 (~와 함께)' },
+            { word: 'last night', meaning: '어젯밤에', desc: '과거시제의 단골 시간 표현' }
+        ],
+        chunks: [
+            { en: 'I watched', ko: '나는 보았어요' },
+            { en: 'a great movie', ko: '멋진 영화를' },
+            { en: 'with my family', ko: '가족들과 함께' },
+            { en: 'last night.', ko: '어젯밤에.' }
+        ],
+        chunkSummary: '나는 보았어요 / 멋진 영화를 / 가족들과 함께 / 어젯밤에 → 현재와는 단절된 "어제·지난주에 이미 끝난 일"을 말할 때 과거시제를 써요!',
+        grammarPoints: [
+            {
+                title: '① 규칙 과거형(-ed) vs 불규칙 과거형',
+                content: '• 규칙 변화 (동사 + ed): watch → watched, play → played, study → studied\n• 불규칙 변화 (꼭 암기!): go → went, eat → ate, buy → bought, see → saw, have → had'
+            },
+            {
+                title: '② 과거시제 단골 짝꿍: yesterday, last ~, ~ ago',
+                content: '• yesterday (어제)\n• last night / last week / last year (어젯밤 / 지난주 / 작년)\n• two days ago / an hour ago (이틀 전 / 한 시간 전)\n이런 명백한 과거 시점 표현이 있으면 반드시 과거시제를 씁니다!'
+            },
+            {
+                title: '③ 부정문과 의문문에서는 동사원형으로 복귀!',
+                content: '• 부정: I didn\'t watch TV. (watched X → watch O)\n• 의문: Did you watch the movie? (watched X → watch O)'
+            }
+        ],
+        structure: [
+            { role: '주어 + 과거동사', en: 'I watched', ko: '나는 보았다' },
+            { role: '목적어 + 동반', en: 'a great movie with my family', ko: '가족과 함께 멋진 영화를' },
+            { role: '과거 시점', en: 'last night.', ko: '어젯밤에.' }
+        ],
+        keyPattern: {
+            formula: '[주어] + [과거동사 (-ed / 불규칙)] + yesterday / last ~ / ~ ago.',
+            desc: '⭐ 과거시제 핵심 포인트: 이미 지나가서 끝난 과거의 사건을 말할 때 사용하며, 부정문(didn\'t)이나 의문문(Did you) 뒤에는 동사원형을 씁니다!'
+        },
+        examples: [
+            { en: 'I watched a great movie with my family last night.', ko: '어젯밤에 가족들과 정말 재미있는 영화를 봤어요.' },
+            { en: 'She bought a new bag yesterday.', ko: '그녀는 어제 새 가방을 샀어요.' },
+            { en: 'We met two years ago.', ko: '우리는 2년 전에 만났어요.' },
+            { en: 'I didn\'t sleep well last night.', ko: '어젯밤에 잠을 잘 못 잤어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "She ______ a new phone yesterday." (그녀는 어제 새 휴대폰을 샀다)',
+                hint: '힌트: yesterday(어제)가 있으므로 buy(사다)의 불규칙 과거형이 와요.',
+                options: ['buy', 'bought', 'buyed'],
+                answerIndex: 1,
+                explanation: '정답은 bought! buy의 과거형은 불규칙 변화인 bought입니다.'
+            },
+            {
+                question: '다음 중 문법적으로 올바른 과거 부정문은?',
+                hint: '힌트: didn\'t 뒤에는 동사의 원래 모습(동사원형)이 와요.',
+                options: ['I didn\'t go to work yesterday.', 'I didn\'t went to work yesterday.', 'I wasn\'t go to work yesterday.'],
+                answerIndex: 0,
+                explanation: '정답! 조동사 didn\'t 뒤에는 동사원형 go를 씁니다.'
+            },
+            {
+                question: '"우리는 3일 전에 도착했다."를 영어로 바르게 옮긴 것은?',
+                hint: '힌트: "~ 전에"는 ago를 써요.',
+                options: ['We arrived three days ago.', 'We arrive three days ago.', 'We arriving three days ago.'],
+                answerIndex: 0,
+                explanation: '완벽해요! three days ago(3일 전에)와 함께 과거형 arrived를 씁니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-34-future-simple',
+        title: '34강. [시제] 미래시제 (will vs be going to 차이)',
+        sentence: 'I am going to visit my parents this weekend.',
+        literalMeaning: '나는 이번 주말에 나의 부모님을 방문할 예정이다.',
+        naturalMeaning: '이번 주말에 부모님 댁에 찾아뵐 예정이에요.',
+        words: [
+            { word: 'I am going to', meaning: '나는 ~할 예정이다', desc: '미리 정해둔 계획 (be going to + 동사원형)' },
+            { word: 'visit', meaning: '방문하다, 찾아뵙다', desc: '동사원형' },
+            { word: 'my parents', meaning: '나의 부모님을', desc: '목적어' },
+            { word: 'this weekend', meaning: '이번 주말에', desc: '가까운 미래 시점' }
+        ],
+        chunks: [
+            { en: 'I am going to', ko: '저는 ~할 예정이에요' },
+            { en: 'visit my parents', ko: '부모님 댁을 방문하다' },
+            { en: 'this weekend.', ko: '이번 주말에.' }
+        ],
+        chunkSummary: '저는 ~할 예정이에요 / 부모님 댁을 방문하다 / 이번 주말에 → 이미 머릿속으로 계획해 둔 미래 일은 be going to를 쓰면 가장 자연스러워요!',
+        grammarPoints: [
+            {
+                title: '① be going to + 동사원형 vs will + 동사원형 차이 ⭐',
+                content: '둘 다 "~할 것이다"라는 미래 표현이지만 원어민은 뉘앙스를 구분해서 써요!\n• **be going to + 동사원형**: 이전부터 **미리 계획·예정해 둔 일** (I\'m going to visit my parents this weekend.)\n• **will + 동사원형**: 말하는 순간 **즉흥적으로 결정한 일**이나 단순 예측 (Oh, it\'s cold. I will close the window. 어, 춥네. 창문 닫을게.)'
+            },
+            {
+                title: '② 주어에 따른 be동사 변화 (am / is / are going to)',
+                content: '• I am going to ~ (나는 ~할 예정이다)\n• He / She is going to ~ (그/그녀는 ~할 예정이다)\n• You / We / They are going to ~ (너/우리/그들은 ~할 예정이다)'
+            }
+        ],
+        structure: [
+            { role: '계획 표현', en: 'I am going to', ko: '나는 ~할 예정이다' },
+            { role: '동사원형 + 목적어', en: 'visit my parents', ko: '부모님을 방문하다' },
+            { role: '미래 시점', en: 'this weekend.', ko: '이번 주말에.' }
+        ],
+        keyPattern: {
+            formula: '[be going to + 동사원형] (계획된 미래) vs [will + 동사원형] (즉흥 결정·예측)',
+            desc: '⭐ 미래시제 핵심 포인트: 주말 계획이나 여행 일정처럼 미리 정한 일에는 be going to를, 대화 중 방금 결심한 일에는 will을 써보세요!'
+        },
+        examples: [
+            { en: 'I am going to visit my parents this weekend.', ko: '이번 주말에 부모님 댁에 찾아뵐 예정이에요.' },
+            { en: 'She is going to start a new job next Monday.', ko: '그녀는 다음 주 월요일에 새 직장을 시작할 예정이에요.' },
+            { en: 'The phone is ringing. I will answer it!', ko: '전화벨이 울리네요. 제가 받을게요! (즉흥 결정)' },
+            { en: 'It will be sunny tomorrow.', ko: '내일은 날씨가 맑을 거예요. (단순 예측)' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "We ______ going to travel to Busan next month."',
+                hint: '힌트: 복수 주어 We에 어울리는 be동사를 골라보세요.',
+                options: ['am', 'is', 'are'],
+                answerIndex: 2,
+                explanation: '정답은 are! [We are going to + 동사원형]으로 미래 계획을 표현합니다.'
+            },
+            {
+                question: '대화 중 갑자기 "제가 문 열어 드릴게요!"처럼 즉흥적으로 결정할 때 더 자연스러운 표현은?',
+                hint: '힌트: 말하는 순간 방금 결심한 일에는 will을 써요.',
+                options: ['I will open the door for you.', 'I was opening the door for you.', 'I opened the door for you.'],
+                answerIndex: 0,
+                explanation: '정답! 즉흥적인 의지나 제안에는 [will + 동사원형]을 사용합니다.'
+            },
+            {
+                question: '"I am going to ______ English harder."의 빈칸에 알맞은 단어는?',
+                hint: '힌트: be going to 뒤에는 반드시 동사의 원래 모습(동사원형)이 와요.',
+                options: ['study', 'studying', 'studied'],
+                answerIndex: 0,
+                explanation: '완벽해요! be going to 뒤에는 동사원형 study가 옵니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-35-present-continuous',
+        title: '35강. [시제] 현재진행형 (지금 이 순간 ~하는 중이다)',
+        sentence: 'I am studying English grammar in my room right now.',
+        literalMeaning: '나는 지금 당장 내 방에서 영어 문법을 공부하고 있는 중이다.',
+        naturalMeaning: '저는 지금 방에서 영어 문법을 공부하고 있어요.',
+        words: [
+            { word: 'I am studying', meaning: '나는 공부하고 있는 중이다', desc: 'am/is/are + 동사ing (현재진행형)' },
+            { word: 'English grammar', meaning: '영어 문법을', desc: '목적어' },
+            { word: 'in my room', meaning: '내 방에서', desc: '장소 표현' },
+            { word: 'right now', meaning: '지금 당장', desc: '현재진행형의 단골 시점 표현' }
+        ],
+        chunks: [
+            { en: 'I am studying', ko: '저는 공부하고 있어요' },
+            { en: 'English grammar', ko: '영어 문법을' },
+            { en: 'in my room', ko: '제 방에서' },
+            { en: 'right now.', ko: '지금 당장.' }
+        ],
+        chunkSummary: '저는 공부하고 있어요 / 영어 문법을 / 제 방에서 / 지금 당장 → 바로 지금 눈앞에서 진행 중인 생생한 동작을 말할 때 현재진행형을 써요!',
+        grammarPoints: [
+            {
+                title: '① 현재진행형 공식: am / is / are + 동사ing',
+                content: '"지금 ~하는 중이다"라는 뜻으로, 반드시 앞에 **be동사(am/is/are)**와 뒤의 **-ing**가 세트로 와야 해요!\n• I am working. (나는 일하는 중이다.)\n• He is cooking dinner. (그는 저녁을 요리하는 중이다.)\n• They are waiting for the bus. (그들은 버스를 기다리는 중이다.)'
+            },
+            {
+                title: '② 현재시제 vs 현재진행형 완벽 비교 ⭐',
+                content: '• **I study English every day.** (현재시제: 매일 공부하는 평소 습관)\n• **I am studying English right now.** (현재진행형: 바로 지금 공부하고 있는 중)'
+            },
+            {
+                title: '③ 동사 -ing 만드는 철자 규칙',
+                content: '• e로 끝나면 e를 빼고 -ing: make → making, write → writing\n• 단모음+단자음은 자음 한 번 더: run → running, sit → sitting'
+            }
+        ],
+        structure: [
+            { role: '주어 + 진행동사', en: 'I am studying', ko: '나는 공부하고 있다' },
+            { role: '목적어 + 장소', en: 'English grammar in my room', ko: '내 방에서 영어 문법을' },
+            { role: '진행 시점', en: 'right now.', ko: '지금 당장.' }
+        ],
+        keyPattern: {
+            formula: '[주어] + am / is / are + [동사ing] + right now (at the moment).',
+            desc: '⭐ 현재진행형 핵심 포인트: be동사(am/is/are)를 빠뜨리지 않도록 주의하세요! (I studying X → I am studying O)'
+        },
+        examples: [
+            { en: 'I am studying English grammar in my room right now.', ko: '저는 지금 방에서 영어 문법을 공부하고 있어요.' },
+            { en: 'She is talking on the phone at the moment.', ko: '그녀는 지금 통화 중이에요.' },
+            { en: 'It is raining outside now.', ko: '지금 밖에 비가 오고 있어요.' },
+            { en: 'We are having lunch together.', ko: '우리는 함께 점심을 먹고 있어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "Look! It ______ outside." (봐! 밖에 비가 오고 있어)',
+                hint: '힌트: 지금 일어나는 일이므로 [is + 동사ing]가 와야 해요.',
+                options: ['rains', 'is raining', 'rained'],
+                answerIndex: 1,
+                explanation: '정답은 is raining! 지금 눈앞에서 비가 내리는 중이므로 현재진행형을 씁니다.'
+            },
+            {
+                question: '다음 중 문법적으로 올바른 문장은?',
+                hint: '힌트: 현재진행형은 be동사(am/is/are)가 꼭 필요해요.',
+                options: ['They are waiting for us.', 'They waiting for us.', 'They is waiting for us.'],
+                answerIndex: 0,
+                explanation: '정답! 복수 주어 They에 맞춰 are waiting으로 씁니다.'
+            },
+            {
+                question: 'make와 sit에 각각 -ing를 바르게 붙인 것은?',
+                hint: '힌트: e로 끝나면 e를 빼고, 단모음+단자음은 자음을 한 번 더 써요.',
+                options: ['making / sitting', 'makeing / siting', 'making / siting'],
+                answerIndex: 0,
+                explanation: '완벽해요! making과 sitting이 올바른 철자입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-36-past-continuous',
+        title: '36강. [시제] 과거진행형 (과거의 그 순간 ~하고 있었다)',
+        sentence: 'I was cooking dinner when you called me.',
+        literalMeaning: '네가 나에게 전화했을 때 나는 저녁을 요리하고 있는 중이었다.',
+        naturalMeaning: '네가 전화했을 때 나는 저녁을 요리하고 있었어.',
+        words: [
+            { word: 'I was cooking', meaning: '나는 요리하고 있었다', desc: 'was/were + 동사ing (과거진행형)' },
+            { word: 'dinner', meaning: '저녁 식사를', desc: '목적어' },
+            { word: 'when you called me', meaning: '네가 나에게 전화했을 때', desc: '기준이 되는 과거의 특정 시점' }
+        ],
+        chunks: [
+            { en: 'I was cooking dinner', ko: '나는 저녁을 요리하고 있었어요' },
+            { en: 'when you called me.', ko: '네가 나에게 전화했을 때.' }
+        ],
+        chunkSummary: '나는 저녁을 요리하고 있었어요 / 네가 나에게 전화했을 때 → 과거의 특정 시점에 한창 진행 중이던 배경 동작을 묘사할 때 과거진행형을 써요!',
+        grammarPoints: [
+            {
+                title: '① 과거진행형 공식: was / were + 동사ing',
+                content: '과거의 특정 순간에 "~하는 중이었다"라고 말할 때 사용해요.\n• I / He / She / It + **was + 동사ing**\n• You / We / They + **were + 동사ing**'
+            },
+            {
+                title: '② 단골 스토리 공식: [과거진행형] + when + [단순과거] ⭐',
+                content: '길게 이어지던 배경 행동(**was/were + ~ing**) 도중에 짧은 사건(**과거동사**)이 끼어들 때 원어민이 가장 많이 쓰는 이야기 패턴이에요!\n• I **was walking** home when it **started** to rain. (집에 걸어가고 있을 때 비가 내리기 시작했다.)\n• He **was sleeping** when the alarm **rang**. (알람이 울렸을 때 그는 자고 있었다.)'
+            },
+            {
+                title: '③ 특정 시각과 함께 쓰기: at 8 PM yesterday',
+                content: '• What were you doing at 9 PM last night? (어젯밤 9시에 뭐 하고 있었어?)\n• I was watching TV. (TV 보고 있었어.)'
+            }
+        ],
+        structure: [
+            { role: '진행 중이던 배경 행동', en: 'I was cooking dinner', ko: '나는 저녁을 요리하고 있었다' },
+            { role: '끼어든 과거 사건', en: 'when you called me.', ko: '네가 나에게 전화했을 때.' }
+        ],
+        keyPattern: {
+            formula: '[주어] + was / were + [동사ing] + when [과거시제 문장].',
+            desc: '⭐ 과거진행형 핵심 포인트: 단수 주어(I, He, She)에는 was, 복수 주어(You, We, They)에는 were를 쓰고 뒤에 -ing를 붙입니다!'
+        },
+        examples: [
+            { en: 'I was cooking dinner when you called me.', ko: '네가 전화했을 때 나는 저녁을 요리하고 있었어.' },
+            { en: 'We were walking in the park when it started to rain.', ko: '비가 내리기 시작했을 때 우리는 공원을 걷고 있었어요.' },
+            { en: 'What were you doing at 8 PM yesterday?', ko: '어제 저녁 8시에 무엇을 하고 있었나요?' },
+            { en: 'They were having a meeting at that time.', ko: '그들은 그 당시에 회의를 하고 있었어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "I ______ taking a shower when the phone rang."',
+                hint: '힌트: 주어 I에 어울리는 과거 be동사를 골라보세요.',
+                options: ['was', 'were', 'am'],
+                answerIndex: 0,
+                explanation: '정답은 was! [I was taking a shower]로 "샤워하고 있는 중이었다"를 표현합니다.'
+            },
+            {
+                question: '빈칸에 알맞은 형태는? "What ______ you doing at 10 PM last night?"',
+                hint: '힌트: 주어 you에는 was가 아니라 were를 써요.',
+                options: ['was', 'were', 'did'],
+                answerIndex: 1,
+                explanation: '정답은 were! "What were you doing ~?"는 과거에 무엇을 하고 있었는지 묻는 필수 회화 질문입니다.'
+            },
+            {
+                question: '"집에 걸어가고 있을 때 비가 내리기 시작했다."를 영어로 바르게 옮긴 것은?',
+                hint: '힌트: 길게 진행되던 행동(was walking) + 끼어든 사건(started)',
+                options: ['I was walking home when it started to rain.', 'I walked home when it was starting to rain.', 'I walking home when it started to rain.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 배경 동작은 과거진행형(was walking), 순간 사건은 단순과거(started)로 짝을 맞춥니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-37-present-perfect',
+        title: '37강. [시제] 현재완료형 (have / has + p.p. · 과거부터 지금까지)',
+        sentence: 'I have lived in Seoul for five years.',
+        literalMeaning: '나는 5년 동안 서울에 살아오고 있다.',
+        naturalMeaning: '저는 5년째 서울에 살고 있어요.',
+        words: [
+            { word: 'I have lived', meaning: '나는 (계속) 살아오고 있다', desc: 'have/has + 과거분사(p.p.)' },
+            { word: 'in Seoul', meaning: '서울에서', desc: '장소 표현' },
+            { word: 'for five years', meaning: '5년 동안 (5년째)', desc: 'for + 기간 (현재완료의 핵심 짝꿍)' }
+        ],
+        chunks: [
+            { en: 'I have lived', ko: '저는 계속 살아왔어요 (지금도 살아요)' },
+            { en: 'in Seoul', ko: '서울에서' },
+            { en: 'for five years.', ko: '5년 동안 (5년째).' }
+        ],
+        chunkSummary: '5년 전에 서울에 살기 시작해서 지금도 계속 살고 있어요! → 과거에 시작된 일이 현재까지 이어지거나 영향을 줄 때 현재완료(have/has + p.p.)를 써요.',
+        grammarPoints: [
+            {
+                title: '① 현재완료 공식: have / has + 과거분사(p.p.)',
+                content: '과거와 현재를 하나로 연결하는 다리 역할을 하는 시제예요!\n• I / You / We / They + **have + p.p.**\n• He / She / It + **has + p.p.**'
+            },
+            {
+                title: '② 단순과거 vs 현재완료 결정적 차이 ⭐',
+                content: '• **I lived in Seoul for five years.** (단순과거: 예전에 5년 살았지만 **지금은 안 삶**)\n• **I have lived in Seoul for five years.** (현재완료: 5년 전부터 **지금도 계속 살고 있음**)'
+            },
+            {
+                title: '③ 현재완료의 4가지 핵심 쓰임 & 단골 힌트 단어',
+                content: '1. **계속 (~해 오고 있다)**: for + 기간 (5년 동안), since + 시점 (2021년 이래로)\n2. **경험 (~해 본 적 있다)**: ever, never, before\n3. **완료 (막 ~을 끝냈다)**: just(방금), already(이미), yet(아직)\n4. **결과 (~해버려서 지금 ~하다)**: I have lost my key. (열쇠를 잃어버려서 지금 없다.)'
+            }
+        ],
+        structure: [
+            { role: '주어 + 현재완료', en: 'I have lived', ko: '나는 (계속) 살아오고 있다' },
+            { role: '장소', en: 'in Seoul', ko: '서울에서' },
+            { role: '지속 기간', en: 'for five years.', ko: '5년 동안.' }
+        ],
+        keyPattern: {
+            formula: '[주어] + have / has + [과거분사 p.p.] + for [기간] / since [시작 시점].',
+            desc: '⭐ 시제 총정리 팁: 과거에 시작해 지금도 이어지면 [have/has + p.p.], 과거보다 더 먼저 끝난 일(31강)은 [had + p.p.]를 씁니다!'
+        },
+        examples: [
+            { en: 'I have lived in Seoul for five years.', ko: '저는 5년째 서울에 살고 있어요. (계속)' },
+            { en: 'She has studied English since 2022.', ko: '그녀는 2022년부터 계속 영어를 공부해 오고 있어요. (계속)' },
+            { en: 'I have just finished my homework.', ko: '저는 방금 숙제를 끝냈어요. (완료)' },
+            { en: 'He has lost his wallet.', ko: '그는 지갑을 잃어버렸어요(그래서 지금 없어요). (결과)' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "She ______ worked at this company for three years." (그녀는 3년째 이 회사에서 일하고 있다)',
+                hint: '힌트: 주어가 3인칭 단수(She)일 때는 have 대신 has를 써요.',
+                options: ['have', 'has', 'had'],
+                answerIndex: 1,
+                explanation: '정답은 has! 3인칭 단수 주어 She 뒤에는 [has + 과거분사(worked)]를 씁니다.'
+            },
+            {
+                question: '"I have lived in Busan for 10 years."와 "I lived in Busan for 10 years."의 차이는?',
+                hint: '힌트: 현재완료는 과거의 일이 지금까지 이어져요.',
+                options: ['have lived는 지금도 부산에 살고 있다는 뜻이다.', 'lived는 지금도 부산에 살고 있다는 뜻이다.', '두 문장은 완전히 똑같은 뜻이다.'],
+                answerIndex: 0,
+                explanation: '정답! 현재완료(have lived)는 10년 전부터 현재까지 계속 살고 있음을 나타냅니다.'
+            },
+            {
+                question: '다음 중 "2020년 이래로 쭉"을 뜻하는 현재완료 짝꿍 단어는?',
+                hint: '힌트: 구체적인 시작 연도 앞에는 since를 써요.',
+                options: ['since 2020', 'for 2020', 'ago 2020'],
+                answerIndex: 0,
+                explanation: '완벽해요! [for + 기간(숫자)] vs [since + 시작 시점(연도/과거시점)]으로 구분합니다.'
+            }
+        ]
     }
 ];
