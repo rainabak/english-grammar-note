@@ -2616,5 +2616,410 @@ window.INITIAL_LESSONS = [
                 explanation: '완벽해요! [for + 기간(숫자)] vs [since + 시작 시점(연도/과거시점)]으로 구분합니다.'
             }
         ]
+    },
+
+    // [신규 추가: 38~43강] 왕초보 필수 기초 문법 6선 완성
+    {
+        id: 'lesson-38-passive-voice',
+        title: '38강. [필수] 수동태 be + p.p. (~되다 / ~당하다)',
+        sentence: 'This book was written in English.',
+        literalMeaning: '이 책은 영어로 쓰여졌다.',
+        naturalMeaning: '이 책은 영어로 쓰였어요.',
+        words: [
+            { word: 'This book', meaning: '이 책은', desc: '행동을 당하는 사물 주어' },
+            { word: 'was written', meaning: '쓰여졌다', desc: 'be동사 + 과거분사(p.p.) 수동태' },
+            { word: 'in English', meaning: '영어로', desc: 'in + 언어 (~어로)' }
+        ],
+        chunks: [
+            { en: 'This book', ko: '이 책은' },
+            { en: 'was written', ko: '쓰였어요 (작성되었어요)' },
+            { en: 'in English.', ko: '영어로.' }
+        ],
+        chunkSummary: '이 책은 / 쓰였어요 / 영어로 → 사물이 주어일 때는 직접 행동을 하는 게 아니라 "~되다"라는 수동태(be + p.p.)를 씁니다!',
+        grammarPoints: [
+            {
+                title: '① 수동태 공식: be동사 + 과거분사(p.p.)',
+                content: '주어가 직접 하는 게 아니라 "~되다, ~당하다"라는 뜻을 나타낼 때 사용해요.\n• 능동태: Someone wrote this book. (누군가 이 책을 썼다.)\n• 수동태: **This book was written** in English. (이 책은 영어로 쓰였다.)'
+            },
+            {
+                title: '② 실생활에 정말 많이 쓰는 수동태 짝꿍 표현',
+                content: '• It was made in Korea. (그것은 한국에서 만들어졌어요.)\n• The package will be delivered tomorrow. (택배는 내일 배달될 거예요.)\n• English is spoken all over the world. (영어는 전 세계에서 사용돼요.)'
+            },
+            {
+                title: '③ 동작을 한 사람(행위자)을 밝힐 때는 by + 사람!',
+                content: '• This song was written **by** my favorite singer. (이 노래는 내가 가장 좋아하는 가수에 의해 쓰였어요.)'
+            }
+        ],
+        structure: [
+            { role: '대상 주어 (사물)', en: 'This book', ko: '이 책은' },
+            { role: '수동태 동사 (be + p.p.)', en: 'was written', ko: '쓰여졌다' },
+            { role: '수단/언어', en: 'in English.', ko: '영어로.' }
+        ],
+        keyPattern: {
+            formula: '[사물 주어] + is / was + [과거분사 p.p.] (+ by 행위자).',
+            desc: '⭐ 수동태 핵심 포인트: 책(book), 소포(package), 제품(product)처럼 스스로 행동할 수 없는 사물이 주어라면 [be동사 + p.p.]를 떠올리세요!'
+        },
+        examples: [
+            { en: 'This book was written in English.', ko: '이 책은 영어로 쓰였어요.' },
+            { en: 'This smartphone was made in Korea.', ko: '이 스마트폰은 한국에서 만들어졌어요.' },
+            { en: 'The package was delivered this morning.', ko: '택배가 오늘 아침에 배달되었어요.' },
+            { en: 'The window was broken by the wind.', ko: '창문이 바람에 의해 깨졌어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "This bag was ______ in Italy." (이 가방은 이탈리아에서 만들어졌다)',
+                hint: '힌트: 수동태는 [be동사 + 과거분사(p.p.)] 형태예요. make의 과거분사는?',
+                options: ['make', 'made', 'making'],
+                answerIndex: 1,
+                explanation: '정답은 made! [was made in + 나라]는 "어디에서 만들어졌다"라는 필수 수동태 패턴입니다.'
+            },
+            {
+                question: '"The package was delivered yesterday."의 자연스러운 뜻은?',
+                hint: '힌트: deliver = 배달하다 → was delivered = 배달되었다',
+                options: ['택배가 어제 배달되었어요.', '내가 어제 택배를 직접 배달했어요.', '택배가 내일 배달될 거예요.'],
+                answerIndex: 0,
+                explanation: '정답! 주어인 택배(The package)가 배달된 것이므로 수동태 was delivered를 씁니다.'
+            },
+            {
+                question: '수동태 문장에서 "~에 의해"라는 행위자를 나타낼 때 쓰는 전치사는?',
+                hint: '힌트: "written ______ Shakespeare" (셰익스피어에 의해 쓰인)',
+                options: ['by', 'to', 'at'],
+                answerIndex: 0,
+                explanation: '완벽해요! 수동태에서 동작의 주체를 밝힐 때는 전치사 by를 사용합니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-39-relative-pronouns',
+        title: '39강. [필수] 주격 관계대명사 who / which (~하는 사람·사물)',
+        sentence: 'I have a friend who lives in Canada.',
+        literalMeaning: '나는 캐나다에 사는 친구 한 명을 가지고 있다.',
+        naturalMeaning: '저에게는 캐나다에 사는 친구가 한 명 있어요.',
+        words: [
+            { word: 'I have a friend', meaning: '나는 친구가 한 명 있다', desc: '선행사(꾸밈을 받는 명사) = a friend' },
+            { word: 'who', meaning: '~하는 (사람)', desc: '사람(a friend)을 뒤에서 설명하는 관계대명사' },
+            { word: 'lives in Canada', meaning: '캐나다에 사는', desc: 'a friend가 단수이므로 live + s!' }
+        ],
+        chunks: [
+            { en: 'I have a friend', ko: '저는 친구가 한 명 있어요' },
+            { en: 'who lives in Canada.', ko: '캐나다에 사는.' }
+        ],
+        chunkSummary: '저는 친구가 있어요 / 어떤 친구냐면요 → 캐나다에 사는! → 명사 뒤에 who(사람)나 which(사물)를 붙이면 두 문장을 하나로 세련되게 연결할 수 있어요.',
+        grammarPoints: [
+            {
+                title: '① 사람 뒤에는 who, 사물·동물 뒤에는 which (둘 다 that 가능!)',
+                content: '앞에 나온 명사(선행사)를 뒤에서 길게 설명해 주는 접착제 역할을 해요.\n• 사람 + **who** (또는 that): I know a girl **who** speaks four languages. (나는 4개 국어를 하는 소녀를 알아.)\n• 사물 + **which** (또는 that): I want a phone **which** has a good camera. (나는 좋은 카메라가 달린 휴대폰을 원해.)'
+            },
+            {
+                title: '② who / which 뒤의 동사는 앞의 명사(선행사)에 수 일치! ⭐',
+                content: '• I have **a friend** who **lives** in Canada. (친구 1명 = 단수 → lives)\n• I have **friends** who **live** in Canada. (친구들 여러 명 = 복수 → live)'
+            }
+        ],
+        structure: [
+            { role: '앞 문장 + 선행사(사람)', en: 'I have a friend', ko: '나는 친구가 한 명 있다' },
+            { role: '관계대명사 + 설명절', en: 'who lives in Canada.', ko: '캐나다에 사는.' }
+        ],
+        keyPattern: {
+            formula: '[사람] + who + [동사~] / [사물] + which + [동사~]',
+            desc: '⭐ 관계대명사 핵심 팁: who와 which 헷갈릴 때는 만능 치트키 **that**을 쓰면 사람·사물 모두 자연스럽게 통합니다!'
+        },
+        examples: [
+            { en: 'I have a friend who lives in Canada.', ko: '저에게는 캐나다에 사는 친구가 한 명 있어요.' },
+            { en: 'She is a teacher who is very kind to students.', ko: '그녀는 학생들에게 매우 친절한 선생님이에요.' },
+            { en: 'I bought a book which is very popular these days.', ko: '나는 요즘 아주 인기 있는 책을 한 권 샀어요.' },
+            { en: 'Do you know the man who is standing over there?', ko: '저기 서 있는 남자분을 아시나요?' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 관계대명사는? "I have a friend ______ speaks English well."',
+                hint: '힌트: 앞에 꾸밈을 받는 명사가 사람(a friend)이에요.',
+                options: ['who', 'which', 'where'],
+                answerIndex: 0,
+                explanation: '정답은 who! 사람 선행사 뒤에는 주격 관계대명사 who(또는 that)를 씁니다.'
+            },
+            {
+                question: '빈칸에 알맞은 동사 형태는? "I want a laptop which ______ very light." (매우 가벼운 노트북을 원한다)',
+                hint: '힌트: 선행사 a laptop이 단수(1대)예요.',
+                options: ['is', 'are', 'be'],
+                answerIndex: 0,
+                explanation: '정답은 is! 선행사 a laptop이 단수이므로 관계대명사 뒤에도 단수 동사 is가 옵니다.'
+            },
+            {
+                question: '다음 중 사람과 사물 선행사 모두에 쓸 수 있는 만능 관계대명사는?',
+                hint: '힌트: who와 which 대신 모두 쓸 수 있는 4글자 단어예요.',
+                options: ['that', 'what', 'whose'],
+                answerIndex: 0,
+                explanation: '완벽해요! 관계대명사 that은 사람과 사물 모두를 꾸며줄 수 있습니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-40-indirect-questions',
+        title: '40강. [필수] 간접의문문 (의문사 + 주어 + 동사 어순)',
+        sentence: 'Do you know what time it is?',
+        literalMeaning: '당신은 지금이 몇 시인지를 아시나요?',
+        naturalMeaning: '지금 몇 시인지 아세요?',
+        words: [
+            { word: 'Do you know', meaning: '당신은 아시나요?', desc: '질문을 여는 앞 문장' },
+            { word: 'what time', meaning: '몇 시인지', desc: '의문사 덩어리' },
+            { word: 'it is?', meaning: '그것이 ~이다 (평서문 어순!)', desc: '주의! is it? (X) → it is (O)' }
+        ],
+        chunks: [
+            { en: 'Do you know', ko: '혹시 아시나요?' },
+            { en: 'what time', ko: '몇 시인지' },
+            { en: 'it is?', ko: '지금이.' }
+        ],
+        chunkSummary: '혹시 아시나요? / 몇 시인지 / 지금이 → 다른 문장 속으로 들어간 질문은 물음표 어순(is it)이 아니라 평서문 어순(it is)으로 씁니다!',
+        grammarPoints: [
+            {
+                title: '① 간접의문문 황금 어순: [의문사 + 주어 + 동사] ⭐',
+                content: '한국인이 회화에서 가장 자주 실수하는 문법 1위예요! 질문이 다른 문장(Do you know ~, I don\'t know ~, Can you tell me ~) 뒤에 붙을 때는 **주어 + 동사** 순서로 얌전하게 바뀝니다.\n• 직접 질문: What time **is it**? (지금 몇 시예요?)\n• 간접의문문: Do you know what time **it is**? (지금 몇 시인지 아세요?)'
+            },
+            {
+                title: '② 실생활 초빈출 간접의문문 3종 세트',
+                content: '• Where is the station? → Can you tell me **where the station is**? (역이 어디 있는지 말씀해 주시겠어요?)\n• Who is she? → I don\'t know **who she is**. (그녀가 누구인지 모르겠어요.)\n• How much is this? → Do you know **how much this is**? (이거 얼마인지 아세요?)'
+            }
+        ],
+        structure: [
+            { role: '앞 문장 (질문 도입)', en: 'Do you know', ko: '아시나요?' },
+            { role: '의문사', en: 'what time', ko: '몇 시인지' },
+            { role: '주어 + 동사 (평서문 어순!)', en: 'it is?', ko: '지금이.' }
+        ],
+        keyPattern: {
+            formula: 'Do you know / Can you tell me + [의문사 + 주어 + 동사]?',
+            desc: '⭐ 간접의문문 핵심 포인트: "의·주·동(의문사 + 주어 + 동사)" 순서만 기억하면 길을 묻거나 정보를 물어볼 때 원어민처럼 자연스럽게 말할 수 있어요!'
+        },
+        examples: [
+            { en: 'Do you know what time it is?', ko: '지금 몇 시인지 아세요?' },
+            { en: 'Can you tell me where the subway station is?', ko: '지하철역이 어디 있는지 알려주시겠어요?' },
+            { en: 'I don\'t know why he is angry.', ko: '그가 왜 화가 났는지 모르겠어요.' },
+            { en: 'Do you know how much this bag is?', ko: '이 가방이 얼마인지 아세요?' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 어순은? "Do you know ______?" (지금 몇 시인지 아세요?)',
+                hint: '힌트: 간접의문문은 [의문사 + 주어 + 동사] 순서예요.',
+                options: ['what time it is', 'what time is it', 'what is time it'],
+                answerIndex: 0,
+                explanation: '정답은 what time it is! Do you know 뒤에서는 평서문 어순(it is)을 씁니다.'
+            },
+            {
+                question: '"역이 어디 있는지 알려주시겠어요?"를 영어로 바르게 옮긴 것은?',
+                hint: '힌트: where(의문사) + the station(주어) + is(동사)',
+                options: ['Can you tell me where the station is?', 'Can you tell me where is the station?', 'Can you tell me where the station are?'],
+                answerIndex: 0,
+                explanation: '정답! [where + the station + is] 어순이 완벽합니다.'
+            },
+            {
+                question: '"I don\'t know why she is late."의 자연스러운 뜻은?',
+                hint: '힌트: why = 왜, late = 늦은',
+                options: ['그녀가 왜 늦는지 모르겠어요.', '그녀는 왜 항상 일찍 오나요?', '나는 그녀가 늦을 거라는 걸 알아요.'],
+                answerIndex: 0,
+                explanation: '완벽해요! [why + she + is]의 간접의문문 어순으로 쓰인 자연스러운 문장입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-41-causative-verbs',
+        title: '41강. [필수] 사역동사 let / make + 목적어 + 동사원형',
+        sentence: 'Let me check my schedule first.',
+        literalMeaning: '내가 먼저 나의 일정을 확인하도록 허락해 주세요.',
+        naturalMeaning: '먼저 제 일정 좀 확인해 볼게요.',
+        words: [
+            { word: 'Let', meaning: '~하게 하다 / 허락하다', desc: '사역동사 (동사원형으로 시작하는 명령/청유)' },
+            { word: 'me', meaning: '내가', desc: '목적어 (I가 아니라 목적격 me!)' },
+            { word: 'check', meaning: '확인하다', desc: '사역동사 뒤에는 반드시 동사원형!' },
+            { word: 'my schedule first', meaning: '내 일정을 먼저', desc: 'first = 먼저, 우선' }
+        ],
+        chunks: [
+            { en: 'Let me', ko: '제가 ~할게요 (하도록 해주세요)' },
+            { en: 'check my schedule', ko: '제 일정을 확인하다' },
+            { en: 'first.', ko: '먼저.' }
+        ],
+        chunkSummary: '제가 ~할게요 / 제 일정을 확인하다 / 먼저 → 일상 회화에서 "제가 ~해 볼게요 / ~해 드릴게요"라고 말할 때 쓰는 초필수 패턴이에요!',
+        grammarPoints: [
+            {
+                title: '① 사역동사(let, make, have) + 목적어 + 동사원형 ⭐',
+                content: '남에게 어떤 행동을 하게 만들거나 허락할 때 쓰는 동사들이에요. 가장 중요한 규칙은 목적어 뒤에 **to 없이 동사원형**만 온다는 점입니다!\n• **Let me + 동사원형**: 제가 ~할게요 (Let me check / Let me help you)\n• **make + 목적어 + 동사원형**: ~를 ...하게 만들다 (This song makes me feel happy.)'
+            },
+            {
+                title: '② 회화에서 매일 쓰는 "Let me ~" 4대 표현',
+                content: '• Let me check. (확인해 볼게요.)\n• Let me think. (생각 좀 해 볼게요.)\n• Let me know. (저에게 알려주세요.)\n• Let me help you. (제가 도와드릴게요.)'
+            }
+        ],
+        structure: [
+            { role: '사역동사 + 목적어', en: 'Let me', ko: '내가 ~하도록 하다' },
+            { role: '동사원형 (행동)', en: 'check my schedule', ko: '내 일정을 확인하다' },
+            { role: '부사', en: 'first.', ko: '먼저.' }
+        ],
+        keyPattern: {
+            formula: 'Let me + [동사원형] (제가 ~할게요) / make + [목적어] + [동사원형]',
+            desc: '⭐ 사역동사 핵심 포인트: Let me to check (X) → Let me check (O)! 목적어 뒤에는 무조건 동사원형이 옵니다.'
+        },
+        examples: [
+            { en: 'Let me check my schedule first.', ko: '먼저 제 일정 좀 확인해 볼게요.' },
+            { en: 'Please let me know when you arrive.', ko: '도착하시면 저에게 알려주세요.' },
+            { en: 'Let me help you with those heavy bags.', ko: '그 무거운 가방들 제가 들어드릴게요.' },
+            { en: 'You always make me laugh.', ko: '너는 항상 나를 웃게 만들어.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "Let me ______ my schedule first." (먼저 일정 좀 확인해 볼게요)',
+                hint: '힌트: 사역동사 let + 목적어 뒤에는 반드시 동사원형이 와요.',
+                options: ['check', 'to check', 'checking'],
+                answerIndex: 0,
+                explanation: '정답은 check! [Let me + 동사원형]은 회화에서 매일 쓰는 필수 패턴입니다.'
+            },
+            {
+                question: '"Please let me know if you need help."의 자연스러운 뜻은?',
+                hint: '힌트: let me know = 나에게 알려주다',
+                options: ['도움이 필요하시면 저에게 알려주세요.', '내가 당신을 도울 필요가 없어요.', '도움이 필요할 때 제가 모른 척할게요.'],
+                answerIndex: 0,
+                explanation: '정답! "let me know"는 상대방에게 소식이나 의사를 알려달라고 할 때 쓰는 핵심 표현입니다.'
+            },
+            {
+                question: '다음 중 문법적으로 올바른 문장은?',
+                hint: '힌트: make + 목적어 뒤에도 동사원형이 와요.',
+                options: ['He makes me smile.', 'He makes me to smile.', 'He makes me smiling.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 사역동사 make 뒤에 목적어(me)와 동사원형(smile)이 바르게 쓰였습니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-42-second-conditional',
+        title: '42강. [필수] 가정법 과거 (If I had ~, I would ... 상상·조언)',
+        sentence: 'If I had more time, I would travel around the world.',
+        literalMeaning: '만약 내가 더 많은 시간을 가지고 있다면, 나는 세계 여행을 할 텐데.',
+        naturalMeaning: '시간이 더 많다면 세계 여행을 할 텐데요.',
+        words: [
+            { word: 'If I had', meaning: '만약 내가 ~을 가지고 있다면', desc: '현재 사실과 반대되는 상상은 과거형(had)으로 표현!' },
+            { word: 'more time,', meaning: '더 많은 시간을,', desc: '가정 조건' },
+            { word: 'I would travel', meaning: '나는 여행할 텐데', desc: 'would + 동사원형 (~할 텐데)' },
+            { word: 'around the world', meaning: '전 세계를', desc: '관용 부사구' }
+        ],
+        chunks: [
+            { en: 'If I had more time,', ko: '만약 나에게 시간이 더 많다면,' },
+            { en: 'I would travel', ko: '나는 여행을 다닐 텐데' },
+            { en: 'around the world.', ko: '전 세계를.' }
+        ],
+        chunkSummary: '만약 시간이 더 많다면(현실은 바쁘지만) / 전 세계를 여행할 텐데 → 지금 당장 불가능한 즐거운 상상이나 부드러운 조언을 할 때 쓰는 공식이에요!',
+        grammarPoints: [
+            {
+                title: '① 가정법 과거 공식: If + 주어 + 과거동사, 주어 + would + 동사원형 ⭐',
+                content: '이름은 "가정법 과거"이지만 뜻은 **현재에 대한 반대 상상**이에요! 현실과 거리를 두기 위해 동사만 한 시제 뒤로(과거형) 보낸다고 이해하면 쉬워요.\n• If I **had** more money, I **would buy** a bigger house. (돈이 더 많다면 더 큰 집을 살 텐데.)\n• If I **knew** his number, I **would call** him. (그의 번호를 안다면 전화할 텐데.)'
+            },
+            {
+                title: '② 원어민 조언 치트키: "If I were you, I would ~" (내가 너라면 ~할 텐데)',
+                content: '가정법에서는 주어가 I여도 was 대신 **were**를 즐겨 써요!\n• **If I were you, I would** take a rest. (내가 너라면 휴식을 취할 텐데.)'
+            }
+        ],
+        structure: [
+            { role: '상상 조건절 (If + 과거동사)', en: 'If I had more time,', ko: '시간이 더 많다면,' },
+            { role: '결과 주절 (would + 동사원형)', en: 'I would travel around the world.', ko: '세계 여행을 할 텐데.' }
+        ],
+        keyPattern: {
+            formula: 'If I [과거동사], I would [동사원형]. / If I were you, I would ~.',
+            desc: '⭐ 가정법 핵심 포인트: 현실은 그렇지 않지만 "만약 ~라면 ...할 텐데"라고 상상할 때 앞에는 과거동사, 뒤에는 would + 동사원형을 짝지어 주세요!'
+        },
+        examples: [
+            { en: 'If I had more time, I would travel around the world.', ko: '시간이 더 많다면 세계 여행을 할 텐데요.' },
+            { en: 'If I were you, I would accept the offer.', ko: '내가 너라면 그 제안을 받아들일 텐데.' },
+            { en: 'If I lived near the beach, I would swim every day.', ko: '해변 근처에 산다면 매일 수영할 텐데.' },
+            { en: 'If I had a car, I would drive to work.', ko: '차가 있다면 운전해서 출근할 텐데.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "If I ______ more money, I would buy a new car." (돈이 더 많다면 새 차를 살 텐데)',
+                hint: '힌트: 현재 사실과 반대되는 가정법에서는 If절에 과거동사를 써요.',
+                options: ['have', 'had', 'will have'],
+                answerIndex: 1,
+                explanation: '정답은 had! 가정법 과거 공식 [If + 주어 + 과거동사, 주어 + would + 동사원형]에 따라 had를 씁니다.'
+            },
+            {
+                question: '상대방에게 "내가 너라면 좀 쉴 텐데"라고 부드럽게 조언할 때 쓰는 표현은?',
+                hint: '힌트: 가정법에서는 I 뒤에도 were를 씁니다.',
+                options: ['If I were you, I would take a rest.', 'If I am you, I took a rest.', 'If I was your, I will take a rest.'],
+                answerIndex: 0,
+                explanation: '정답! "If I were you, I would ~"는 원어민이 조언할 때 가장 많이 쓰는 관용 문장입니다.'
+            },
+            {
+                question: '빈칸에 알맞은 형태는? "If I knew the answer, I ______ tell you."',
+                hint: '힌트: If절에 과거동사(knew)가 왔으니 주절에는 [would + 동사원형]이 와요.',
+                options: ['would', 'will', 'am'],
+                answerIndex: 0,
+                explanation: '완벽해요! 앞의 knew와 짝을 이루는 조동사는 would입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-43-as-as-comparison',
+        title: '43강. [필수] 원급 비교 as + 형용사/부사 + as (~만큼 ...한)',
+        sentence: 'This phone is as light as a feather.',
+        literalMeaning: '이 휴대폰은 깃털만큼 가볍다.',
+        naturalMeaning: '이 휴대폰은 깃털처럼 정말 가벼워요.',
+        words: [
+            { word: 'This phone is', meaning: '이 휴대폰은 ~이다', desc: '비교 대상 A' },
+            { word: 'as light as', meaning: '~만큼 가벼운', desc: 'as + 원래 모양 형용사 + as' },
+            { word: 'a feather', meaning: '깃털 (하나)', desc: '비교 대상 B' }
+        ],
+        chunks: [
+            { en: 'This phone is', ko: '이 휴대폰은' },
+            { en: 'as light as', ko: '~만큼 가벼워요' },
+            { en: 'a feather.', ko: '깃털.' }
+        ],
+        chunkSummary: '이 휴대폰은 / ~만큼 가벼워요 / 깃털 → 두 대상을 나란히 놓고 "~만큼 똑같이 ...하다"라고 생생하게 비유할 때 쓰는 표현이에요!',
+        grammarPoints: [
+            {
+                title: '① 원급 비교 공식: as + [형용사/부사 원래 모양] + as',
+                content: 'as와 as 사이에는 비교급(-er)이나 최상급(-est)이 아니라 **원래 모양(원급)**을 넣어야 해요!\n• as **light** as (O) / as lighter as (X)\n• She is **as tall as** her mother. (그녀는 엄마만큼 키가 크다.)\n• He runs **as fast as** a cheetah. (그는 치타만큼 빠르게 달린다.)'
+            },
+            {
+                title: '② 부정문: not as ~ as (~만큼 ...하지는 않다)',
+                content: '• Today is **not as cold as** yesterday. (오늘은 어제만큼 춥지는 않아요.)\n• English is **not as difficult as** you think. (영어는 네 생각만큼 어렵지 않아요!)'
+            },
+            {
+                title: '③ 회화 치트키: as soon as possible (가능한 한 빨리 = ASAP)',
+                content: '• Please reply **as soon as possible**. (가능한 한 빨리 답장해 주세요.)'
+            }
+        ],
+        structure: [
+            { role: '대상 A + 동사', en: 'This phone is', ko: '이 휴대폰은' },
+            { role: 'as + 원급 + as', en: 'as light as', ko: '~만큼 가볍다' },
+            { role: '비교 대상 B', en: 'a feather.', ko: '깃털.' }
+        ],
+        keyPattern: {
+            formula: '[A] is as [형용사 원급] as [B] (~만큼 ...한) / not as ~ as (~만큼 ...하지 않은)',
+            desc: '⭐ 비교 표현 총정리: 더 ~한 것은 [비교급 -er than], 똑같이 ~한 것은 [as 원급 as]! 특히 "not as difficult as you think(생각만큼 어렵지 않아)"는 꼭 써보세요!'
+        },
+        examples: [
+            { en: 'This phone is as light as a feather.', ko: '이 휴대폰은 깃털처럼 정말 가벼워요.' },
+            { en: 'English is not as difficult as you think.', ko: '영어는 당신이 생각하는 것만큼 어렵지 않아요.' },
+            { en: 'Today is not as cold as yesterday.', ko: '오늘은 어제만큼 춥지는 않네요.' },
+            { en: 'Please call me back as soon as possible.', ko: '가능한 한 빨리 다시 전화해 주세요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 단어 형태는? "She is as ______ as her sister." (그녀는 언니만큼 키가 크다)',
+                hint: '힌트: as와 as 사이에는 -er을 붙이지 않은 원래 모양(원급)이 와요.',
+                options: ['tall', 'taller', 'tallest'],
+                answerIndex: 0,
+                explanation: '정답은 tall! [as + 형용사 원급 + as] 패턴이므로 tall을 씁니다.'
+            },
+            {
+                question: '"English is not as difficult as you think."의 자연스러운 뜻은?',
+                hint: '힌트: not as ~ as = ~만큼 ...하지 않은',
+                options: ['영어는 네 생각만큼 어렵지 않아.', '영어는 네 생각보다 훨씬 더 어려워.', '영어를 생각하는 것은 어렵지 않아.'],
+                answerIndex: 0,
+                explanation: '정답! [not as + 형용사 + as]는 "~만큼 ...하지 않다"라는 핵심 비교 표현입니다.'
+            },
+            {
+                question: '이메일이나 대화에서 "가능한 한 빨리"를 뜻하는 관용 표현은?',
+                hint: '힌트: soon(빨리)과 possible(가능한)을 as ~ as 사이에 넣어보세요.',
+                options: ['as soon as possible', 'as sooner as possible', 'as soon than possible'],
+                answerIndex: 0,
+                explanation: '완벽해요! as soon as possible (줄여서 ASAP)은 원어민이 정말 자주 쓰는 표현입니다.'
+            }
+        ]
     }
 ];
