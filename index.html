@@ -500,22 +500,100 @@
         // ==========================================
         // 1. 학습 데이터 로드 및 로컬 스토리지 동기화
         // ==========================================
-        const initialLessons = Array.isArray(window.INITIAL_LESSONS) ? window.INITIAL_LESSONS : [];
+        // 미리보기(Blob) 환경 등 외부 lessons.js 로드가 제한되는 경우를 대비한 기본 내장 데이터
+        const fallbackLessons = [
+            {
+                id: 'lesson-13',
+                title: '1강. [기초] I\'m a little full ~, and I\'m not feeling great.',
+                sentence: 'I\'m a little full this morning, and I\'m not feeling great.',
+                literalMeaning: '나는 오늘 아침에 조금 배가 부르고, 그리고 나는 아주 좋게 느끼고 있지 않다.',
+                naturalMeaning: '오늘 아침은 배가 좀 부르고, 기분이 별로 좋지 않아.',
+                words: [
+                    { word: 'I\'m', meaning: '나는 ~이다', desc: 'I am의 줄임말' },
+                    { word: 'a little', meaning: '조금, 약간', desc: '형용사 앞에서 정도를 부드럽게 표현' },
+                    { word: 'full', meaning: '배가 부른', desc: '상태를 나타내는 형용사' },
+                    { word: 'this morning', meaning: '오늘 아침에', desc: '시간을 나타내는 표현' },
+                    { word: 'not feeling great', meaning: '기분(몸 상태)이 별로 좋지 않은', desc: '부드러운 부정 표현' }
+                ],
+                chunks: [
+                    { en: 'I\'m a little full', ko: '나는 조금 배가 부르다' },
+                    { en: 'this morning,', ko: '오늘 아침에,' },
+                    { en: 'and', ko: '그리고' },
+                    { en: 'I\'m not feeling great.', ko: '나는 기분이 별로 좋지 않다.' }
+                ],
+                chunkSummary: '나는 조금 배가 부르다 / 오늘 아침에 / 그리고 / 나는 기분이 별로 좋지 않다 → 오늘 아침은 배가 좀 부르고, 기분이 별로 좋지 않아.',
+                grammarPoints: [
+                    {
+                        title: '① I\'m = I am (나는 ~이다)',
+                        content: 'I am은 "나는 ~이다"라는 뜻이에요. 뒤에 상태를 나타내는 단어를 붙여 컨디션을 말할 수 있어요.\n• I am happy. → 나는 행복하다.\n• I am tired. → 나는 피곤하다.\n• I am full. → 나는 배가 부르다.'
+                    },
+                    {
+                        title: '② a little + 형용사 (조금 ~한)',
+                        content: 'a little은 "조금"이라는 뜻으로, 뒤에 형용사를 붙여 느낌을 부드럽게 만들어요.\n• a little tired → 조금 피곤한\n• a little hungry → 조금 배고픈\n• a little full → 조금 배부른'
+                    },
+                    {
+                        title: '③ I\'m not feeling great. (기분/몸 상태가 별로야)',
+                        content: '이 표현은 통째로 기억하면 정말 좋아요! feeling은 feel(~하게 느끼다)에 ing를 붙인 형태이며, 몸 상태나 기분이 모두 좋지 않을 때 부드럽게 쓸 수 있습니다.'
+                    }
+                ],
+                structure: [
+                    { role: '앞 문장 (포만감)', en: 'I\'m a little full this morning,', ko: '오늘 아침은 배가 좀 부르고,' },
+                    { role: '연결어', en: 'and', ko: '그리고' },
+                    { role: '뒷 문장 (기분/컨디션)', en: 'I\'m not feeling great.', ko: '기분이 별로 좋지 않아.' }
+                ],
+                keyPattern: {
+                    formula: 'I\'m a little [형용사], and I\'m not feeling great.',
+                    desc: '⭐ 추천 응용: "I\'m a little full this morning, and I\'m not in a good mood." (오늘 아침은 배가 좀 부르고 기분이 별로 좋지 않아.)'
+                },
+                examples: [
+                    { en: 'I\'m full.', ko: '배불러.' },
+                    { en: 'I\'m a little full.', ko: '조금 배불러.' },
+                    { en: 'I\'m not feeling great.', ko: '기분이(몸 상태가) 별로야.' },
+                    { en: 'I\'m not in a good mood.', ko: '기분이 좋지 않아.' }
+                ],
+                quizzes: [
+                    {
+                        question: '빈칸에 알맞은 단어를 골라보세요: "I\'m a ______ full this morning."',
+                        hint: '힌트: 형용사 앞에서 "조금, 약간"이라는 뜻을 더해 주는 표현이에요.',
+                        options: ['few', 'little', 'many'],
+                        answerIndex: 1,
+                        explanation: '정답은 little! [a little + 형용사]는 "조금 ~한"이라는 뜻입니다.'
+                    }
+                ]
+            }
+        ];
 
-        // 로컬 스토리지에서 기존 데이터를 불러오되, 난이도순 3단계 로드맵(1~30강)을 최신 순서로 동기화
+        const initialLessons = (Array.isArray(window.INITIAL_LESSONS) && window.INITIAL_LESSONS.length > 0)
+            ? window.INITIAL_LESSONS
+            : fallbackLessons;
+
+        // 로컬 스토리지에서 기존 데이터를 불러오되, 난이도순 3단계 로드맵을 최신 순서로 동기화
         let lessons = [];
         try {
             const savedData = localStorage.getItem('beginner_english_lessons');
             if (savedData) {
                 const parsedSaved = JSON.parse(savedData);
-                const initialIds = new Set(initialLessons.map(item => item.id));
-                const customUserLessons = parsedSaved.filter(item => !initialIds.has(item.id) && item.id !== 'lesson-31');
-                lessons = [...initialLessons, ...customUserLessons];
+                if (Array.isArray(parsedSaved) && parsedSaved.length > 0) {
+                    if (Array.isArray(window.INITIAL_LESSONS) && window.INITIAL_LESSONS.length > 0) {
+                        const initialIds = new Set(initialLessons.map(item => item.id));
+                        const customUserLessons = parsedSaved.filter(item => !initialIds.has(item.id) && item.id !== 'lesson-31');
+                        lessons = [...initialLessons, ...customUserLessons];
+                    } else {
+                        // lessons.js가 없는 미리보기 환경에서는 기존 로컬 스토리지 전체 문장을 유지
+                        lessons = parsedSaved;
+                    }
+                } else {
+                    lessons = [...initialLessons];
+                }
             } else {
                 lessons = [...initialLessons];
             }
         } catch (e) {
             lessons = [...initialLessons];
+        }
+
+        if (lessons.length === 0) {
+            lessons = [...fallbackLessons];
         }
 
         // 1강(가장 쉬운 왕초보 기초 패턴)부터 순서대로 시작하도록 기본 선택 설정
@@ -581,9 +659,14 @@
 
         window.onload = function() {
             checkSharedLessonInURL();
+            if (!currentLesson && lessons.length > 0) {
+                currentLesson = lessons[0];
+            }
             saveLessonsToStorage();
             renderLessonSelector();
-            loadLesson(currentLesson.id);
+            if (currentLesson) {
+                loadLesson(currentLesson.id);
+            }
             lucide.createIcons();
         };
 
