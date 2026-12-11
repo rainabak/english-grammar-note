@@ -3000,25 +3000,476 @@ window.INITIAL_LESSONS = [
         ],
         quizzes: [
             {
-                question: '빈칸에 알맞은 단어 형태는? "She is as ______ as her sister." (그녀는 언니만큼 키가 크다)',
-                hint: '힌트: as와 as 사이에는 -er을 붙이지 않은 원래 모양(원급)이 와요.',
-                options: ['tall', 'taller', 'tallest'],
-                answerIndex: 0,
-                explanation: '정답은 tall! [as + 형용사 원급 + as] 패턴이므로 tall을 씁니다.'
-            },
-            {
-                question: '"English is not as difficult as you think."의 자연스러운 뜻은?',
-                hint: '힌트: not as ~ as = ~만큼 ...하지 않은',
-                options: ['영어는 네 생각만큼 어렵지 않아.', '영어는 네 생각보다 훨씬 더 어려워.', '영어를 생각하는 것은 어렵지 않아.'],
-                answerIndex: 0,
-                explanation: '정답! [not as + 형용사 + as]는 "~만큼 ...하지 않다"라는 핵심 비교 표현입니다.'
-            },
-            {
                 question: '이메일이나 대화에서 "가능한 한 빨리"를 뜻하는 관용 표현은?',
                 hint: '힌트: soon(빨리)과 possible(가능한)을 as ~ as 사이에 넣어보세요.',
                 options: ['as soon as possible', 'as sooner as possible', 'as soon than possible'],
                 answerIndex: 0,
                 explanation: '완벽해요! as soon as possible (줄여서 ASAP)은 원어민이 정말 자주 쓰는 표현입니다.'
+            }
+        ]
+    },
+
+    // [신규 추가: 44~50강] 2027 회화 마스터 실전 핵심 표현 7선
+    {
+        id: 'lesson-44-cushion-expressions',
+        title: '44강. [회화] 말문 여는 쿠션 표현 (To be honest, Let me think)',
+        sentence: 'To be honest, I am still getting used to speaking English.',
+        literalMeaning: '솔직히 말하면, 나는 여전히 영어로 말하는 것에 익숙해지고 있는 중이다.',
+        naturalMeaning: '솔직히 말하면, 아직 영어로 말하는 게 익숙해지는 중이에요.',
+        words: [
+            { word: 'To be honest,', meaning: '솔직히 말하면,', desc: '대화를 자연스럽게 여는 쿠션 표현' },
+            { word: 'I am still', meaning: '나는 여전히 ~이다', desc: '계속 진행 중인 상태' },
+            { word: 'getting used to', meaning: '~에 익숙해지고 있는', desc: 'get used to + ~ing (~에 익숙해지다)' },
+            { word: 'speaking English', meaning: '영어로 말하는 것', desc: '전치사 to 뒤라서 speak + ing' }
+        ],
+        chunks: [
+            { en: 'To be honest,', ko: '솔직히 말하면,' },
+            { en: 'I am still getting used to', ko: '저는 아직 익숙해지는 중이에요' },
+            { en: 'speaking English.', ko: '영어로 말하는 것에.' }
+        ],
+        chunkSummary: '솔직히 말하면 / 저는 아직 익숙해지는 중이에요 / 영어로 말하는 것에 → 머릿속으로 문장을 고를 때 침묵 대신 시간을 벌어주는 최고의 회화 오프닝이에요!',
+        grammarPoints: [
+            {
+                title: '① 말문을 열고 시간을 벌어주는 원어민 3대 쿠션 표현',
+                content: '갑자기 영어로 질문을 받았을 때 당황하지 말고 아래 표현부터 먼저 내뱉어 보세요!\n• **To be honest,** ~ (솔직히 말하면, ~)\n• **Let me think...** (음, 생각 좀 해볼게요...)\n• **Actually,** ~ (사실은 말이죠, ~)'
+            },
+            {
+                title: '② get used to + 동사ing (~에 익숙해지다)',
+                content: '여기서 to는 전치사이므로 뒤에 동사원형이 아니라 **-ing**가 옵니다!\n• getting used to **speaking** English (영어로 말하는 것에 익숙해지는 중)'
+            }
+        ],
+        structure: [
+            { role: '쿠션 오프닝', en: 'To be honest,', ko: '솔직히 말하면,' },
+            { role: '주어 + 진행동사', en: 'I am still getting used to', ko: '나는 여전히 익숙해지는 중이다' },
+            { role: '대상 (~ing)', en: 'speaking English.', ko: '영어로 말하는 것에.' }
+        ],
+        keyPattern: {
+            formula: 'To be honest, ~ / Let me think... / Actually, ~',
+            desc: '⭐ 회화 생존 팁: 영어가 막힐 때 "음..." 하고 멈추는 대신 "To be honest,"나 "Let me think," 한 마디만 먼저 꺼내도 훨씬 유창하게 들립니다!'
+        },
+        examples: [
+            { en: 'To be honest, I am still getting used to speaking English.', ko: '솔직히 말하면, 아직 영어로 말하는 게 익숙해지는 중이에요.' },
+            { en: 'Let me think for a second.', ko: '잠시만 생각 좀 해볼게요.' },
+            { en: 'To be honest, I was a bit nervous at first.', ko: '솔직히 처음에는 조금 긴장했어요.' },
+            { en: 'Actually, this is my first time trying this.', ko: '사실은, 저도 이거 해보는 건 처음이에요.' }
+        ],
+        quizzes: [
+            {
+                question: '대화에서 "솔직히 말하면,"이라고 말문을 열 때 쓰는 자연스러운 표현은?',
+                hint: '힌트: honest(솔직한)를 활용한 3단어 표현이에요.',
+                options: ['To be honest,', 'To be heavy,', 'To be hurry,'],
+                answerIndex: 0,
+                explanation: '정답은 To be honest,! 원어민이 대화를 부드럽게 시작할 때 가장 많이 쓰는 표현입니다.'
+            },
+            {
+                question: '빈칸에 알맞은 형태는? "I am getting used to ______ English."',
+                hint: '힌트: get used to의 to는 전치사이므로 뒤에 -ing가 와요.',
+                options: ['speaking', 'speak', 'spoke'],
+                answerIndex: 0,
+                explanation: '정답은 speaking! [get used to + ~ing]는 "~에 익숙해지다"라는 핵심 패턴입니다.'
+            },
+            {
+                question: '"Let me think for a second."의 자연스러운 뜻은?',
+                hint: '힌트: for a second = 잠깐, 1초만',
+                options: ['잠시만 생각 좀 해볼게요.', '생각할 시간이 전혀 없어요.', '내 생각은 당신과 완전히 달라요.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 대답하기 전 시간을 벌 때 쓰는 아주 자연스러운 표현입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-45-reactions',
+        title: '45강. [회화] 원어민 리액션 & 맞장구 (That makes sense, No wonder!)',
+        sentence: 'That makes sense! No wonder you were so tired.',
+        literalMeaning: '그것은 이치에 맞다! 네가 그토록 피곤했던 것이 전혀 놀랍지 않다.',
+        naturalMeaning: '말이 되네요(이해가 가요)! 어쩐지 그렇게 피곤해 보이셨군요.',
+        words: [
+            { word: 'That makes sense!', meaning: '말이 되네요! / 이해가 가요!', desc: '상대방 말에 공감할 때 쓰는 최고 빈출 리액션' },
+            { word: 'No wonder', meaning: '어쩐지 ~하더라 / 당연하지', desc: '이유를 듣고 납득할 때 쓰는 감탄 표현' },
+            { word: 'you were so tired', meaning: '네가 그렇게 피곤했던 게', desc: '과거 상태 설명' }
+        ],
+        chunks: [
+            { en: 'That makes sense!', ko: '아, 이해가 가요(말이 되네요)!' },
+            { en: 'No wonder', ko: '어쩐지 ~하더라' },
+            { en: 'you were so tired.', ko: '그렇게 피곤해 보이셨던 게.' }
+        ],
+        chunkSummary: '아, 이제 이해가 가요! / 어쩐지 그렇게 피곤해 보이셨군요 → 회화의 절반은 듣기와 리액션! 이 두 표현만 써도 대화가 살아납니다.',
+        grammarPoints: [
+            {
+                title: '① That makes sense! (아, 이제 이해가 가요 / 일리가 있네요)',
+                content: '상대방의 설명을 듣고 "오, 그렇군요! 납득이 되네요"라고 반응할 때 I understand보다 원어민이 10배 더 많이 쓰는 표현이에요.'
+            },
+            {
+                title: '② No wonder + [주어 + 동사] (어쩐지 ~하더라!)',
+                content: '원인을 알고 나서 "어쩐지 그랬구나!"라고 맞장구칠 때 문장 맨 앞에 No wonder만 붙이면 됩니다.\n• **No wonder** you were so tired. (어쩐지 그렇게 피곤하셨군요.)\n• **No wonder** it is so cold today. (어쩐지 오늘 엄청 춥더라니.)'
+            }
+        ],
+        structure: [
+            { role: '공감 리액션 1', en: 'That makes sense!', ko: '이해가 가요!' },
+            { role: '감탄 연결어', en: 'No wonder', ko: '어쩐지' },
+            { role: '납득한 사실', en: 'you were so tired.', ko: '그렇게 피곤하셨군요.' }
+        ],
+        keyPattern: {
+            formula: 'That makes sense! / No wonder + [주어 + 동사].',
+            desc: '⭐ 회화 리액션 4대 천왕: ① That makes sense! (이해가 가요) ② No wonder! (어쩐지!) ③ I totally agree. (완전 동의해요) ④ Good for you! (잘됐네요!)'
+        },
+        examples: [
+            { en: 'That makes sense! No wonder you were so tired.', ko: '이해가 가요! 어쩐지 그렇게 피곤해 보이셨군요.' },
+            { en: 'Oh, now that makes total sense.', ko: '아, 이제 완전히 이해가 되네요.' },
+            { en: 'No wonder the restaurant is always full.', ko: '어쩐지 그 식당에 항상 사람이 꽉 차 있더라니.' },
+            { en: 'I totally agree with your idea.', ko: '당신 생각에 전적으로 동의해요.' }
+        ],
+        quizzes: [
+            {
+                question: '상대방의 설명을 듣고 "아, 말이 되네요(이해가 가요)!"라고 반응할 때 쓰는 원어민 표현은?',
+                hint: '힌트: sense(의미, 이치)를 활용한 3단어 문장이에요.',
+                options: ['That makes sense!', 'That makes noise!', 'That makes time!'],
+                answerIndex: 0,
+                explanation: '정답은 That makes sense!! 일상 대화에서 가장 자주 쓰는 공감 리액션입니다.'
+            },
+            {
+                question: '"어쩐지 오늘 엄청 춥더라니."를 영어로 자연스럽게 시작할 때 쓰는 표현은?',
+                hint: '힌트: "전혀 놀랍지 않다 → 어쩐지 ~하더라"라는 뜻의 2단어예요.',
+                options: ['No wonder it is so cold today.', 'No problem it is so cold today.', 'No way it is so cold today.'],
+                answerIndex: 0,
+                explanation: '정답은 No wonder! 이유를 알고 납득할 때 문장 앞에 붙여 씁니다.'
+            },
+            {
+                question: '"I totally agree with you."의 자연스러운 뜻은?',
+                hint: '힌트: totally = 완전히, 전적으로 / agree = 동의하다',
+                options: ['당신 말에 전적으로 동의해요.', '나는 당신과 전혀 동의할 수 없어요.', '나는 당신의 의견을 아직 못 들었어요.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 상대방 의견에 강하게 맞장구칠 때 쓰는 핵심 표현입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-46-emotion-to-infinitive',
+        title: '46강. [회화] 감정 표현 + to부정사 (I\'m glad to hear that)',
+        sentence: 'I am really glad to hear that everything went well.',
+        literalMeaning: '모든 것이 잘 진행되었다는 것을 들어서 나는 정말 기쁘다.',
+        naturalMeaning: '모든 일이 잘 풀렸다니 정말 기쁘네요.',
+        words: [
+            { word: 'I am really glad', meaning: '나는 정말 기쁘다', desc: '감정을 나타내는 형용사 (glad, happy, sorry)' },
+            { word: 'to hear', meaning: '듣게 되어서', desc: '감정의 원인을 설명하는 to + 동사원형' },
+            { word: 'that everything went well', meaning: '모든 일이 잘 풀렸다는 것을', desc: 'go well = 일이 잘 풀리다 (과거형 went well)' }
+        ],
+        chunks: [
+            { en: 'I am really glad', ko: '저는 정말 기뻐요' },
+            { en: 'to hear that', ko: '그 소식을 듣게 되어서' },
+            { en: 'everything went well.', ko: '모든 일이 잘 풀렸다니.' }
+        ],
+        chunkSummary: '저는 정말 기뻐요 / 듣게 되어서 / 모든 일이 잘 풀렸다는 것을 → 기쁘다, 유감이다, 놀랍다 등 감정의 이유를 바로 붙이는 필수 패턴이에요!',
+        grammarPoints: [
+            {
+                title: '① 감정 형용사 + to 동사원형 (~해서 기쁘다/유감이다/놀랍다)',
+                content: '감정을 나타내는 형용사(glad, happy, sorry, surprised) 뒤에 **to + 동사원형**을 붙이면 "왜 그런 감정을 느끼는지" 바로 설명할 수 있어요.\n• I\'m glad **to meet** you. (만나서 반가워요.)\n• I\'m sorry **to hear** that. (그 말을 들으니 정말 안됐네요/유감이에요.)\n• I was surprised **to see** him there. (거기서 그를 보고 놀랐어요.)'
+            },
+            {
+                title: '② go well (일이 순조롭게 잘 풀리다)',
+                content: '• Everything will go well. (모든 일이 잘 풀릴 거예요.)\n• Everything went well. (모든 일이 잘 풀렸어요.)'
+            }
+        ],
+        structure: [
+            { role: '감정 표현', en: 'I am really glad', ko: '나는 정말 기쁘다' },
+            { role: '감정의 원인 (to부정사)', en: 'to hear', ko: '듣게 되어서' },
+            { role: '소식 내용', en: 'that everything went well.', ko: '모든 일이 잘 풀렸다는 것을.' }
+        ],
+        keyPattern: {
+            formula: 'I\'m glad to hear that ~ (기쁘네요) / I\'m sorry to hear that ~ (안됐네요)',
+            desc: '⭐ 회화 감정 짝꿍: 좋은 소식엔 "I\'m glad to hear that!", 안타까운 소식엔 "I\'m sorry to hear that." 이 두 문장만 입에 붙여도 따뜻한 대화가 가능해요!'
+        },
+        examples: [
+            { en: 'I am really glad to hear that everything went well.', ko: '모든 일이 잘 풀렸다니 정말 기쁘네요.' },
+            { en: 'I am sorry to hear that you are sick.', ko: '아프시다니 정말 안됐네요(유감이에요).' },
+            { en: 'I am happy to help you anytime.', ko: '언제든 기꺼이 도와드릴게요.' },
+            { en: 'I was surprised to hear the news.', ko: '그 소식을 듣고 깜짝 놀랐어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "I am glad to ______ you again." (다시 만나서 반가워요)',
+                hint: '힌트: 감정 형용사 뒤의 to 다음에는 동사원형이 와요.',
+                options: ['see', 'seeing', 'saw'],
+                answerIndex: 0,
+                explanation: '정답은 see! [glad to + 동사원형]으로 반가움의 이유를 표현합니다.'
+            },
+            {
+                question: '친구가 "어제 감기에 걸렸어"라고 말했을 때 건네는 가장 자연스러운 위로 표현은?',
+                hint: '힌트: 안타까운 소식을 들었을 때 쓰는 표현이에요.',
+                options: ['I\'m sorry to hear that.', 'I\'m glad to hear that.', 'I\'m surprised to eat that.'],
+                answerIndex: 0,
+                explanation: '정답! "I\'m sorry to hear that."은 사과가 아니라 "그 소식을 들으니 참 안됐네요"라는 위로 표현입니다.'
+            },
+            {
+                question: '"Everything went well."의 자연스러운 뜻은?',
+                hint: '힌트: go well = 일이 잘 풀리다',
+                options: ['모든 일이 잘 풀렸어요.', '모든 것이 사라졌어요.', '모든 일이 아직 시작되지 않았어요.'],
+                answerIndex: 0,
+                explanation: '완벽해요! go well의 과거형 went well을 써서 모든 일이 순조롭게 잘 되었다는 뜻입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-47-used-to',
+        title: '47강. [회화] 과거의 나와 지금의 나 (used to + 동사원형)',
+        sentence: 'I used to be afraid of English, but now I enjoy practicing.',
+        literalMeaning: '나는 예전에 영어를 두려워하곤 했지만, 지금은 연습하는 것을 즐긴다.',
+        naturalMeaning: '예전에는 영어가 두려웠지만, 지금은 연습하는 게 즐거워요.',
+        words: [
+            { word: 'I used to be', meaning: '나는 예전에 ~하곤 했다 (지금은 아님)', desc: 'used to + 동사원형 (과거의 습관·상태)' },
+            { word: 'afraid of English,', meaning: '영어를 두려워하는,', desc: 'be afraid of = ~를 두려워하다' },
+            { word: 'but now', meaning: '하지만 지금은', desc: '과거와 현재의 극적인 대비' },
+            { word: 'I enjoy practicing', meaning: '나는 연습하는 것을 즐긴다', desc: 'enjoy + ~ing (~하는 것을 즐기다)' }
+        ],
+        chunks: [
+            { en: 'I used to be afraid of English,', ko: '예전에는 영어가 두려웠지만,' },
+            { en: 'but now', ko: '하지만 지금은' },
+            { en: 'I enjoy practicing.', ko: '연습하는 것을 즐겨요.' }
+        ],
+        chunkSummary: '예전에는 영어가 두려웠지만 / 지금은 연습하는 걸 즐겨요 → 과거의 습관이나 상태가 지금과 달라졌음을 보여줄 때 쓰는 원어민 필수 공식이에요!',
+        grammarPoints: [
+            {
+                title: '① used to + 동사원형 (예전에는 ~하곤 했다 / ~였다)',
+                content: '과거에는 그랬지만 **지금은 더 이상 그렇지 않을 때** 쓰는 아주 유용한 표현이에요.\n• I **used to** drink three cups of coffee a day. (예전엔 하루에 커피를 세 잔씩 마시곤 했어. → 지금은 안 마심)\n• There **used to** be a small bakery here. (예전엔 여기에 작은 빵집이 있었어.)'
+            },
+            {
+                title: '② enjoy + 동사ing (~하는 것을 즐기다)',
+                content: 'enjoy 뒤에는 to부정사가 아니라 반드시 **-ing**가 옵니다!\n• I enjoy **practicing** English. (O) / I enjoy to practice (X)'
+            }
+        ],
+        structure: [
+            { role: '과거의 상태 (used to)', en: 'I used to be afraid of English,', ko: '예전엔 영어가 두려웠지만,' },
+            { role: '현재의 변화 (but now)', en: 'but now I enjoy practicing.', ko: '지금은 연습하는 걸 즐긴다.' }
+        ],
+        keyPattern: {
+            formula: 'I used to + [동사원형], but now [현재 변화].',
+            desc: '⭐ 회화 스토리텔링 치트키: "예전엔 ~했는데, 지금은 달라졌어요"라고 내 경험담을 이야기할 때 이 공식 하나면 원어민처럼 매끄럽게 말할 수 있어요!'
+        },
+        examples: [
+            { en: 'I used to be afraid of English, but now I enjoy practicing.', ko: '예전에는 영어가 두려웠지만, 지금은 연습하는 게 즐거워요.' },
+            { en: 'I used to live in Busan when I was young.', ko: '어렸을 때는 부산에 살곤 했어요.' },
+            { en: 'She used to have long hair.', ko: '그녀는 예전에 긴 머리를 하고 있었어요.' },
+            { en: 'I used to hate waking up early.', ko: '예전에는 일찍 일어나는 걸 정말 싫어했어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "I used to ______ in a small town." (예전에는 작은 마을에 살곤 했다)',
+                hint: '힌트: [used to + 동사원형] 규칙을 떠올려 보세요.',
+                options: ['live', 'living', 'lived'],
+                answerIndex: 0,
+                explanation: '정답은 live! 과거의 상태나 습관을 나타내는 used to 뒤에는 동사원형이 옵니다.'
+            },
+            {
+                question: '빈칸에 알맞은 형태는? "Now I really enjoy ______ English."',
+                hint: '힌트: 동사 enjoy 뒤에는 -ing 형태가 와요.',
+                options: ['studying', 'to study', 'studied'],
+                answerIndex: 0,
+                explanation: '정답은 studying! [enjoy + ~ing]는 "~하는 것을 즐기다"라는 필수 패턴입니다.'
+            },
+            {
+                question: '"I used to drink a lot of soda."가 내포하는 현재의 상태는?',
+                hint: '힌트: used to는 과거와 현재의 대비를 나타내요.',
+                options: ['지금은 탄산음료를 예전처럼 많이 마시지 않는다.', '지금도 매일 탄산음료를 아주 많이 마신다.', '앞으로 탄산음료를 많이 마실 예정이다.'],
+                answerIndex: 0,
+                explanation: '완벽해요! used to는 과거에는 그랬지만 지금은 그렇지 않다는 의미를 담고 있습니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-48-would-you-mind',
+        title: '48강. [회화] 정중한 부탁의 정점 (Would you mind + ~ing?)',
+        sentence: 'Would you mind speaking a little more slowly?',
+        literalMeaning: '조금 더 천천히 말씀하시는 것을 꺼리시겠습니까?',
+        naturalMeaning: '실례지만 조금만 더 천천히 말씀해 주시겠어요?',
+        words: [
+            { word: 'Would you mind', meaning: '~해 주시겠어요? (꺼리시겠어요?)', desc: '가장 정중하고 세련된 부탁 표현' },
+            { word: 'speaking', meaning: '말씀하시는 것', desc: 'mind 뒤에는 반드시 동사 + ing!' },
+            { word: 'a little more slowly', meaning: '조금 더 천천히', desc: 'more slowly = 더 천천히 (비교급 부사)' }
+        ],
+        chunks: [
+            { en: 'Would you mind', ko: '실례지만 ~해 주시겠어요?' },
+            { en: 'speaking', ko: '말씀하시는 것을' },
+            { en: 'a little more slowly?', ko: '조금만 더 천천히?' }
+        ],
+        chunkSummary: '실례지만 ~해 주시겠어요? / 말씀하시는 것을 / 조금만 더 천천히? → 외국인과 대화할 때 말이 너무 빠르면 이 문장 하나로 정중하게 속도를 조절할 수 있어요!',
+        grammarPoints: [
+            {
+                title: '① Would you mind + 동사ing? (실례지만 ~해 주시겠어요?)',
+                content: 'mind는 "꺼리다, 싫어하다"라는 뜻이에요. 그래서 "제가 ~하는 걸 부탁드려도 기분 나쁘지 않으실까요?"라는 최고급 정중 요청이 됩니다. 중요한 규칙은 **mind 뒤에 반드시 -ing**가 온다는 점!\n• Would you mind **opening** the window? (창문 좀 열어주시겠어요?)\n• Would you mind **waiting** a moment? (잠시만 기다려 주시겠어요?)'
+            },
+            {
+                title: '② 대답할 때 주의! 승낙할 때는 "Not at all! (전혀 꺼리지 않아요 = 물론이죠!)"',
+                content: '• "Would you mind helping me?" → "Not at all! / Of course not!" (전혀요, 기꺼이 도와드릴게요!)'
+            }
+        ],
+        structure: [
+            { role: '최고급 정중 요청', en: 'Would you mind', ko: '실례지만 ~해 주시겠어요?' },
+            { role: '요청 행동 (~ing)', en: 'speaking', ko: '말씀해 주시는 것을' },
+            { role: '부사구', en: 'a little more slowly?', ko: '조금만 더 천천히?' }
+        ],
+        keyPattern: {
+            formula: 'Would you mind + [동사ing]? (실례지만 ~해 주시겠어요?)',
+            desc: '⭐ 해외여행·원어민 대화 필수 생존 문장: "Would you mind speaking a little more slowly?" (조금만 더 천천히 말씀해 주시겠어요?)'
+        },
+        examples: [
+            { en: 'Would you mind speaking a little more slowly?', ko: '실례지만 조금만 더 천천히 말씀해 주시겠어요?' },
+            { en: 'Would you mind repeating that one more time?', ko: '한 번만 더 다시 말씀해 주시겠어요?' },
+            { en: 'Would you mind taking a picture of us?', ko: '실례지만 저희 사진 좀 찍어주시겠어요?' },
+            { en: 'Not at all! I\'d be happy to help.', ko: '전혀 꺼리지 않아요(물론이죠)! 기꺼이 도와드릴게요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 동사 형태는? "Would you mind ______ the door?" (문 좀 닫아주시겠어요?)',
+                hint: '힌트: 동사 mind 뒤에는 반드시 -ing 형태가 와요.',
+                options: ['closing', 'close', 'to close'],
+                answerIndex: 0,
+                explanation: '정답은 closing! [Would you mind + ~ing?]는 가장 정중한 부탁 표현입니다.'
+            },
+            {
+                question: '"Would you mind helping me?"라는 부탁에 "물론이죠, 기꺼이 도와드릴게요!"라고 승낙하는 대답은?',
+                hint: '힌트: mind가 "꺼리다"이므로 "전혀 꺼리지 않아요"라고 답해야 승낙이에요.',
+                options: ['Not at all!', 'Yes, I mind.', 'Yes, I hate it.'],
+                answerIndex: 0,
+                explanation: '정답! "Not at all!(전혀 꺼리지 않아요)"이 정중한 승낙 표현입니다.'
+            },
+            {
+                question: '"Would you mind taking a picture of us?"의 자연스러운 뜻은?',
+                hint: '힌트: take a picture = 사진을 찍다',
+                options: ['실례지만 저희 사진 좀 찍어주시겠어요?', '저희 사진을 절대 찍지 말아 주세요.', '제가 당신의 사진을 찍어드릴까요?'],
+                answerIndex: 0,
+                explanation: '완벽해요! 여행지에서 외국인에게 사진을 부탁할 때 최고의 표현입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-49-so-that',
+        title: '49강. [회화] 원인과 결과 연결 (so + 형용사 + that ...)',
+        sentence: 'The session was so long that I was completely exhausted.',
+        literalMeaning: '그 설명회는 너무 길어서 그 결과 나는 완전히 녹초가 되었다.',
+        naturalMeaning: '설명회가 너무 길어서 완전히 녹초가 되었어요.',
+        words: [
+            { word: 'The session was', meaning: '그 설명회(시간)는 ~였다', desc: '주어 + 과거동사' },
+            { word: 'so long', meaning: '너무 길어서', desc: 'so + 형용사/부사 (원인 강조)' },
+            { word: 'that', meaning: '그래서 ~하다', desc: '결과를 이어주는 접속사' },
+            { word: 'I was completely exhausted', meaning: '나는 완전히 녹초가 되었다', desc: 'completely = 완전히 / exhausted = 기진맥진한' }
+        ],
+        chunks: [
+            { en: 'The session was so long', ko: '설명회가 너무 길어서' },
+            { en: 'that', ko: '그 결과' },
+            { en: 'I was completely exhausted.', ko: '나는 완전히 녹초가 되었어요.' }
+        ],
+        chunkSummary: '설명회가 너무 길어서 / 나는 완전히 녹초가 되었어요 → 짧은 두 문장을 하나로 유창하게 이어주는 중급 회화 핵심 연결고리예요!',
+        grammarPoints: [
+            {
+                title: '① so + [형용사/부사] + that + [결과 문장] (너무 ~해서 ...하다)',
+                content: '원인과 결과를 한 호흡으로 길게 말하고 싶을 때 쓰는 만능 공식이에요!\n• I was **so** tired **that** I fell asleep right away. (너무 피곤해서 바로 잠들었어요.)\n• The food was **so** delicious **that** I ate too much. (음식이 너무 맛있어서 과식했어요.)'
+            },
+            {
+                title: '② tired(피곤한) 대신 exhausted(완전히 녹초가 된)',
+                content: '정말 기진맥진할 정도로 힘들었을 때는 very tired 대신 **exhausted**를 쓰면 원어민처럼 생생한 감정 전달이 됩니다.'
+            }
+        ],
+        structure: [
+            { role: '원인 (so + 형용사)', en: 'The session was so long', ko: '설명회가 너무 길어서' },
+            { role: '결과 연결 + 문장', en: 'that I was completely exhausted.', ko: '완전히 녹초가 되었다.' }
+        ],
+        keyPattern: {
+            formula: '[주어 + 동사] + so [형용사/부사] that [결과 주어 + 동사].',
+            desc: '⭐ 문장 길이 늘리기 비법: "I was tired. I went to bed early." 두 문장을 "I was so tired that I went to bed early." 한 문장으로 합쳐보세요!'
+        },
+        examples: [
+            { en: 'The session was so long that I was completely exhausted.', ko: '설명회가 너무 길어서 완전히 녹초가 되었어요.' },
+            { en: 'I was so tired that I went to bed early.', ko: '너무 피곤해서 일찍 잠자리에 들었어요.' },
+            { en: 'The movie was so good that I watched it twice.', ko: '영화가 너무 재미있어서 두 번이나 봤어요.' },
+            { en: 'She speaks so fast that I can\'t understand her.', ko: '그녀는 너무 빨리 말해서 이해할 수가 없어요.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 짝꿍 단어는? "I was ______ tired that I fell asleep immediately."',
+                hint: '힌트: [so + 형용사 + that ~] 공식을 떠올려 보세요.',
+                options: ['so', 'too', 'such'],
+                answerIndex: 0,
+                explanation: '정답은 so! 형용사(tired) 앞에서 "너무 ~해서 ...하다"를 연결할 때는 [so ~ that]을 씁니다.'
+            },
+            {
+                question: '"The movie was so good that I watched it twice."의 자연스러운 뜻은?',
+                hint: '힌트: twice = 두 번',
+                options: ['영화가 너무 좋아서 두 번이나 봤어요.', '영화가 너무 지루해서 중간에 나왔어요.', '나는 영화를 두 번 볼 시간이 없어요.'],
+                answerIndex: 0,
+                explanation: '정답! 원인(so good)과 결과(watched it twice)를 자연스럽게 연결한 문장입니다.'
+            },
+            {
+                question: '"기진맥진한, 완전히 녹초가 된"을 뜻하는 고급 형용사는?',
+                hint: '힌트: very tired를 한 단어로 줄인 느낌의 단어예요.',
+                options: ['exhausted', 'excited', 'expected'],
+                answerIndex: 0,
+                explanation: '완벽해요! exhausted는 "완전히 녹초가 된"이라는 뜻입니다.'
+            }
+        ]
+    },
+    {
+        id: 'lesson-50-should-have-pp',
+        title: '50강. [회화] 과거의 아쉬움 표현 (should have + p.p. ~했어야 했는데)',
+        sentence: 'I should have started earlier, but better late than never!',
+        literalMeaning: '나는 더 일찍 시작했어야 했지만, 아예 안 하는 것보다는 늦는 편이 낫다!',
+        naturalMeaning: '더 일찍 시작했어야 했는데, 그래도 안 하는 것보단 늦게라도 하는 게 낫죠!',
+        words: [
+            { word: 'I should have started', meaning: '나는 시작했어야 했는데 (못 해서 아쉽다)', desc: 'should have + 과거분사(p.p.)' },
+            { word: 'earlier,', meaning: '더 일찍,', desc: 'early의 비교급' },
+            { word: 'but', meaning: '하지만,', desc: '전환 접속사' },
+            { word: 'better late than never!', meaning: '안 하는 것보단 늦게라도 하는 게 낫다!', desc: '영어권 최고의 응원 속담' }
+        ],
+        chunks: [
+            { en: 'I should have started earlier,', ko: '더 일찍 시작했어야 했는데,' },
+            { en: 'but', ko: '그래도' },
+            { en: 'better late than never!', ko: '안 하는 것보단 늦게라도 하는 게 낫죠!' }
+        ],
+        chunkSummary: '더 일찍 시작했어야 했는데 / 그래도 안 하는 것보단 늦게라도 하는 게 낫죠! → 2027년 영어 회화 목표를 향해 나아가는 당신을 응원하는 50강 피날레 문장입니다!',
+        grammarPoints: [
+            {
+                title: '① should have + 과거분사(p.p.) (~했어야 했는데 · 과거의 후회/아쉬움)',
+                content: '과거에 하지 못해서 아쉬운 일을 돌아보며 말할 때 쓰는 핵심 조동사 표현이에요.\n• I **should have studied** harder. (공부를 더 열심히 했어야 했는데.)\n• I **should have brought** an umbrella. (우산을 가져왔어야 했는데.)\n• I **should have gone** to bed earlier. (더 일찍 잤어야 했는데.)'
+            },
+            {
+                title: '② Better late than never! (늦더라도 안 하는 것보다 낫다!)',
+                content: '나이나 시기가 늦었다고 느껴질 때 원어민들이 서로를 격려하며 가장 많이 쓰는 명언입니다. 지금 시작하신 여러분의 2027년 영어 회화 도전을 진심으로 응원합니다!'
+            }
+        ],
+        structure: [
+            { role: '과거 아쉬움 (should have + p.p.)', en: 'I should have started earlier,', ko: '더 일찍 시작했어야 했는데,' },
+            { role: '긍정 전환 속담', en: 'but better late than never!', ko: '안 하는 것보단 늦게라도 하는 게 낫죠!' }
+        ],
+        keyPattern: {
+            formula: 'I should have + [과거분사 p.p.] (~했어야 했는데) / Better late than never!',
+            desc: '🎉 50강 완주 축하합니다! ① 매일 5분 원어민 발음 따라 읽기 ② 4번 탭 [말하기 훈련]으로 3초 안에 입으로 내뱉기 ③ 오늘 겪은 일 한 문장씩 노트에 추가하기 — 2027년 유창한 영어 회화 목표를 꼭 이루실 거예요!'
+        },
+        examples: [
+            { en: 'I should have started earlier, but better late than never!', ko: '더 일찍 시작했어야 했는데, 그래도 안 하는 것보단 늦게라도 하는 게 낫죠!' },
+            { en: 'I should have brought my umbrella today.', ko: '오늘 우산을 가져왔어야 했는데 (안 가져와서 아쉽네요).' },
+            { en: 'I should have called you first.', ko: '내가 너에게 먼저 전화했어야 했는데.' },
+            { en: 'You should have seen that movie with us.', ko: '너도 우리랑 그 영화를 같이 봤어야 했는데.' }
+        ],
+        quizzes: [
+            {
+                question: '빈칸에 알맞은 형태는? "I should have ______ an umbrella." (우산을 가져왔어야 했는데)',
+                hint: '힌트: [should have + 과거분사(p.p.)] 공식이에요. bring의 과거분사는?',
+                options: ['brought', 'bring', 'bringing'],
+                answerIndex: 0,
+                explanation: '정답은 brought! [should have + p.p.]는 과거에 하지 못해 아쉬운 일을 표현합니다.'
+            },
+            {
+                question: '"Better late than never!"의 의미로 가장 알맞은 것은?',
+                hint: '힌트: late(늦은)가 never(전혀 안 함)보다 better(더 낫다)',
+                options: ['안 하는 것보다는 늦게라도 하는 게 낫다!', '늦을 바에는 아예 시작하지 않는 게 낫다.', '일찍 시작하는 사람은 절대 늦지 않는다.'],
+                answerIndex: 0,
+                explanation: '정답! 무언가를 시작하기에 늦었다고 생각될 때 용기를 주는 최고의 영어 표현입니다.'
+            },
+            {
+                question: '"I should have gone to bed earlier."의 자연스러운 뜻은?',
+                hint: '힌트: gone = go의 과거분사, earlier = 더 일찍',
+                options: ['더 일찍 잠자리에 들었어야 했는데.', '나는 어제 너무 일찍 자버렸다.', '오늘 밤에는 더 일찍 잘 예정이다.'],
+                answerIndex: 0,
+                explanation: '완벽해요! 과거에 일찍 자지 못해 아쉽다는 뜻입니다.'
             }
         ]
     }
