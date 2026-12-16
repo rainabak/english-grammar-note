@@ -625,7 +625,7 @@
         // 미리보기(Blob) 환경 등 외부 lessons.js 로드가 제한되는 경우를 대비한 기본 내장 데이터
         const fallbackLessons = [
             {
-                id: 'lesson-37-present-perfect',
+                id: 'lesson-37',
                 title: '37강. [시제] 현재완료형 (have / has + p.p. · 과거부터 지금까지)',
                 sentence: 'I have lived in Seoul for five years.',
                 literalMeaning: '나는 5년 동안 서울에 살아오고 있다.',
@@ -683,7 +683,7 @@
 
             // [신규 추가: 44~50강] 2027 회화 마스터 실전 핵심 표현 7선
             {
-                id: 'lesson-44-cushion-expressions',
+                id: 'lesson-44',
                 title: '44강. [회화] 말문 여는 쿠션 표현 (To be honest, Let me think)',
                 sentence: 'To be honest, I am still getting used to speaking English.',
                 literalMeaning: '솔직히 말하면, 나는 여전히 영어로 말하는 것에 익숙해지고 있는 중이다.',
@@ -750,7 +750,7 @@
                 ]
             },
             {
-                id: 'lesson-45-reactions',
+                id: 'lesson-45',
                 title: '45강. [회화] 원어민 리액션 & 맞장구 (That makes sense, No wonder!)',
                 sentence: 'That makes sense! No wonder you were so tired.',
                 literalMeaning: '그것은 이치에 맞다! 네가 그토록 피곤했던 것이 전혀 놀랍지 않다.',
@@ -816,7 +816,7 @@
                 ]
             },
             {
-                id: 'lesson-46-emotion-to-infinitive',
+                id: 'lesson-46',
                 title: '46강. [회화] 감정 표현 + to부정사 (I\'m glad to hear that)',
                 sentence: 'I am really glad to hear that everything went well.',
                 literalMeaning: '모든 것이 잘 진행되었다는 것을 들어서 나는 정말 기쁘다.',
@@ -882,7 +882,7 @@
                 ]
             },
             {
-                id: 'lesson-47-used-to',
+                id: 'lesson-47',
                 title: '47강. [회화] 과거의 나와 지금의 나 (used to + 동사원형)',
                 sentence: 'I used to be afraid of English, but now I enjoy practicing.',
                 literalMeaning: '나는 예전에 영어를 두려워하곤 했지만, 지금은 연습하는 것을 즐긴다.',
@@ -948,7 +948,7 @@
                 ]
             },
             {
-                id: 'lesson-48-would-you-mind',
+                id: 'lesson-48',
                 title: '48강. [회화] 정중한 부탁의 정점 (Would you mind + ~ing?)',
                 sentence: 'Would you mind speaking a little more slowly?',
                 literalMeaning: '조금 더 천천히 말씀하시는 것을 꺼리시겠습니까?',
@@ -1014,7 +1014,7 @@
                 ]
             },
             {
-                id: 'lesson-49-so-that',
+                id: 'lesson-49',
                 title: '49강. [회화] 원인과 결과 연결 (so + 형용사 + that ...)',
                 sentence: 'The session was so long that I was completely exhausted.',
                 literalMeaning: '그 설명회는 너무 길어서 그 결과 나는 완전히 녹초가 되었다.',
@@ -1080,7 +1080,7 @@
                 ]
             },
             {
-                id: 'lesson-50-should-have-pp',
+                id: 'lesson-50',
                 title: '50강. [회화] 과거의 아쉬움 표현 (should have + p.p. ~했어야 했는데)',
                 sentence: 'I should have started earlier, but better late than never!',
                 literalMeaning: '나는 더 일찍 시작했어야 했지만, 아예 안 하는 것보다는 늦는 편이 낫다!',
@@ -1152,15 +1152,28 @@
             ? window.INITIAL_LESSONS
             : fallbackLessons;
 
-        // 로컬 저장소 데이터와 기본 커리큘럼 병합 (새로 추가된 강의 ID 누락 방지)
+        // 강의 번호(1강, 2강, ..., 50강) 추출 헬퍼
+        function extractLessonNumber(lesson) {
+            if (!lesson || !lesson.title) return 9999;
+            const match = String(lesson.title).match(/^(\d+)강/);
+            return match ? parseInt(match[1], 10) : 9999;
+        }
+
+        // 로컬 저장소 데이터와 기본 커리큘럼 병합 후 1강~50강 순서대로 정렬
         let lessons = [];
         try {
             const saved = JSON.parse(localStorage.getItem('beginner_english_lessons') || '[]');
             if (Array.isArray(saved) && saved.length > 0) {
                 const baseMap = new Map(baseLessons.map(item => [item.id, item]));
+                const baseSentences = new Set(baseLessons.map(item => item.sentence));
                 saved.forEach(item => {
-                    if (item && item.id) {
-                        baseMap.set(item.id, item);
+                    if (item && item.id && !baseSentences.has(item.sentence)) {
+                        // 기존에 저장된 구버전 ID(lesson-31-past-perfect 등)가 baseLessons와 겹치는 경우 제외
+                        const num = extractLessonNumber(item);
+                        const isOldDuplicate = num >= 1 && num <= baseLessons.length;
+                        if (!isOldDuplicate) {
+                            baseMap.set(item.id, item);
+                        }
                     }
                 });
                 lessons = Array.from(baseMap.values());
@@ -1171,8 +1184,11 @@
             lessons = [...baseLessons];
         }
 
+        // 1강 ~ 50강 및 사용자 추가 강의 번호 순으로 정렬
+        lessons.sort((a, b) => extractLessonNumber(a) - extractLessonNumber(b));
+
         // 앱 시작 시 가장 최근에 추가된 50강(또는 첫 강의)이 바로 보이도록 설정
-        let currentLesson = lessons.find(l => l.id === 'lesson-50-should-have-pp') || lessons[0];
+        let currentLesson = lessons.find(l => l.id === 'lesson-50') || lessons[0];
         let currentCardIndex = 0;
         let currentQuizIndex = 0;
         let quizScore = 0;
@@ -1259,6 +1275,7 @@
 
         function renderLessonSelector() {
             const select = document.getElementById('lessonSelect');
+            lessons.sort((a, b) => extractLessonNumber(a) - extractLessonNumber(b));
             select.innerHTML = lessons.map(lesson => 
                 `<option value="${lesson.id}" ${lesson.id === currentLesson.id ? 'selected' : ''}>${lesson.title}</option>`
             ).join('');
