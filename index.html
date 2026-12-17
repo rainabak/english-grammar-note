@@ -111,7 +111,7 @@
         </div>
 
         <!-- 학습 모드 탭 네비게이션 -->
-        <nav class="max-w-4xl mx-auto px-1 sm:px-4 grid grid-cols-4 border-t border-slate-100">
+        <nav class="max-w-4xl mx-auto px-1 sm:px-4 grid grid-cols-5 border-t border-slate-100">
             <button onclick="switchMode('study')" id="tab-study" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 flex items-center justify-center gap-1 whitespace-nowrap transition">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>1. 쉽게이해</span>
@@ -127,6 +127,10 @@
             <button onclick="switchMode('speak')" id="tab-speak" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
                 <i data-lucide="mic" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>4. 말하기훈련</span>
+            </button>
+            <button onclick="switchMode('grammar')" id="tab-grammar" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
+                <i data-lucide="book-marked" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                <span>5. 문법총정리</span>
             </button>
         </nav>
     </header>
@@ -459,6 +463,45 @@
                 <div id="favoriteListContainer" class="space-y-2">
                     <!-- JS로 즐겨찾기 문장 렌더링 -->
                 </div>
+            </div>
+        </div>
+
+        <!-- 모드 5: 1~55강 핵심 문법 총정리 (체계 지도 & 강의 바로가기) -->
+        <div id="view-grammar" class="mode-view hidden space-y-4 sm:space-y-6 fade-in">
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="book-marked" class="w-5 h-5 text-indigo-600"></i>
+                            <span>1~55강 핵심 문법 총정리 지도</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">예문을 터치하면 발음이 재생되고, 강의 번호를 누르면 해당 노트로 바로 이동해요!</p>
+                    </div>
+                </div>
+
+                <!-- 카테고리 필터 버튼 -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="grammarFilterBar">
+                    <button onclick="filterGrammarGuide('all')" data-gcat="all" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shrink-0 transition cursor-pointer">
+                        전체 4대 핵심
+                    </button>
+                    <button onclick="filterGrammarGuide('verbs')" data-gcat="verbs" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
+                        1. 조동사·동사
+                    </button>
+                    <button onclick="filterGrammarGuide('tenses')" data-gcat="tenses" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
+                        2. 핵심 시제 7선
+                    </button>
+                    <button onclick="filterGrammarGuide('structure')" data-gcat="structure" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
+                        3. 문장 구조·연결
+                    </button>
+                    <button onclick="filterGrammarGuide('nuance')" data-gcat="nuance" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
+                        4. 실전 뉘앙스·어휘
+                    </button>
+                </div>
+            </div>
+
+            <!-- 문법 총정리 섹션 리스트 -->
+            <div id="grammarGuideContainer" class="space-y-4 sm:space-y-6">
+                <!-- JS로 렌더링 -->
             </div>
         </div>
 
@@ -879,6 +922,9 @@
             if (mode === 'speak') {
                 renderSpeedDrill();
                 renderFavoriteList();
+            } else if (mode === 'grammar') {
+                clearInterval(speedTimerInterval);
+                renderGrammarGuide();
             } else {
                 clearInterval(speedTimerInterval);
             }
@@ -1841,6 +1887,290 @@ title은 "${lessons.length + 1}강. 핵심패턴요약" 형태로 작성하고, 
             };
 
             recognition.start();
+        }
+
+        // ==========================================
+        // 9. 1~55강 핵심 문법 총정리 탭 데이터 및 렌더링
+        // ==========================================
+        const GRAMMAR_GUIDE_SECTIONS = [
+            {
+                id: 'verbs',
+                badge: 'PART 1',
+                color: 'indigo',
+                title: '1. 조동사 & 기본 동사 패턴',
+                subtitle: '1~10강, 19강, 41강, 47~49강 핵심',
+                rules: [
+                    {
+                        heading: '조동사 + 동사원형',
+                        desc: 'should(~해야 한다), could(~해 주시겠어요?), cannot(~할 수 없다), must(~해야 한다), might(~일지도 모른다) 뒤에는 항상 동사원형을 씁니다.',
+                        example: 'I should go to bed early tonight.',
+                        lessons: [2, 3, 4, 9, 19]
+                    },
+                    {
+                        heading: '조동사 + have + p.p. (과거 추측·후회)',
+                        desc: 'might have been(~이었을지도 모른다), should have gone(~했어야 했는데)처럼 과거 일에 대한 추측이나 아쉬움을 나타냅니다.',
+                        example: 'I should have started earlier, but better late than never!',
+                        lessons: [19, 50]
+                    },
+                    {
+                        heading: 'to부정사 vs 동명사(-ing) 목적어',
+                        desc: '• to부정사 짝꿍: tend to + 동사원형(~하는 편이다), take the time to + 동사원형(시간 내어 ~하다), used to + 동사원형(예전에 ~하곤 했다)\n• 동명사(-ing) 짝꿍: stop + ~ing(~하는 걸 멈추다), try + ~ing(시험 삼아 해보다), Would you mind + ~ing?(~해 주시겠어요?)',
+                        example: 'Would you mind speaking a little more slowly?',
+                        lessons: [5, 6, 8, 17, 47, 48]
+                    },
+                    {
+                        heading: '전치사 + 동명사(-ing)',
+                        desc: '전치사(of, for, to 등) 뒤에는 동사원형이 아니라 반드시 동명사(-ing)가 옵니다.',
+                        example: 'To be honest, I am still getting used to preparing breakfast for my kids.',
+                        lessons: [7, 8, 44, 51, 54]
+                    },
+                    {
+                        heading: '사역동사 (let / make)',
+                        desc: '[let / make + 목적어 + 동사원형] 어순을 취하며 목적어 뒤에 to를 쓰지 않습니다.',
+                        example: 'Let me check my schedule first.',
+                        lessons: [41]
+                    }
+                ]
+            },
+            {
+                id: 'tenses',
+                badge: 'PART 2',
+                color: 'emerald',
+                title: '2. 핵심 시제 7선 완벽 비교',
+                subtitle: '17강, 31~37강 핵심',
+                rules: [
+                    {
+                        heading: '현재시제 — 평소 습관·변하지 않는 사실',
+                        desc: '매일 반복되는 루틴이나 변하지 않는 사실을 나타내며, 3인칭 단수 주어(He, She) 뒤에는 동사에 -s/-es를 붙입니다 (goes, tends).',
+                        example: 'I drink a cup of warm coffee every morning.',
+                        lessons: [5, 32]
+                    },
+                    {
+                        heading: '과거시제 — 이미 끝난 과거의 사건',
+                        desc: '현재와 단절된 과거의 사건을 나타내며 yesterday, last night, ~ ago 등과 함께 씁니다.',
+                        example: 'I watched a great movie with my family last night.',
+                        lessons: [16, 33]
+                    },
+                    {
+                        heading: '미래시제 — will vs be going to',
+                        desc: '대화 중 즉흥적으로 결심한 일은 will, 이전부터 미리 세워둔 계획은 be going to + 동사원형을 사용합니다.',
+                        example: 'I am going to visit my parents this weekend.',
+                        lessons: [12, 34, 53]
+                    },
+                    {
+                        heading: '현재진행형 — 지금 이 순간 ~하는 중',
+                        desc: '지금 눈앞에서 진행 중인 생생한 동작을 [am / is / are + ~ing]로 표현합니다 (making, sitting).',
+                        example: 'I am studying English grammar in my room right now.',
+                        lessons: [35]
+                    },
+                    {
+                        heading: '과거진행형 — 과거 특정 순간의 배경 동작',
+                        desc: '과거에 길게 이어지던 배경 동작(was walking / was cooking)과 순간 끼어든 사건(started / called)을 구분해 씁니다.',
+                        example: 'I was cooking dinner when you called me.',
+                        lessons: [36]
+                    },
+                    {
+                        heading: '현재완료형 — 과거부터 지금까지 (have / has + p.p.)',
+                        desc: '과거에 시작해 현재까지 이어지는 계속·경험을 나타내며, 숫자 기간 앞에는 for, 시작 시점 앞에는 since를 씁니다.',
+                        example: 'I have lived in Seoul for five years.',
+                        lessons: [17, 37]
+                    },
+                    {
+                        heading: '과거완료형 — 더 먼저 일어난 대과거 (had + p.p.)',
+                        desc: '과거의 기준 시점보다 한 단계 더 먼저 일어난 일을 had + p.p.로 명확히 구분합니다.',
+                        example: 'When I arrived at the station, the train had already left.',
+                        lessons: [31]
+                    }
+                ]
+            },
+            {
+                id: 'structure',
+                badge: 'PART 3',
+                color: 'amber',
+                title: '3. 문장 구조 & 연결어 확장',
+                subtitle: '9~15강, 20~30강, 38~43강, 46~55강 핵심',
+                rules: [
+                    {
+                        heading: '동명사 주어 + 단수 동사',
+                        desc: 'Preparing breakfast ~나 Practicing English ~처럼 동명사구가 주어일 때는 길이에 상관없이 항상 단수 동사(is)와 짝을 이룹니다.',
+                        example: 'Practicing English every day is more fun than I expected.',
+                        lessons: [14, 28, 52]
+                    },
+                    {
+                        heading: '가주어 It 구문',
+                        desc: '[It takes + 시간/노력 + to + 동사원형] 형태로 "~하는 데 시간이나 노력이 걸린다"를 표현합니다.',
+                        example: 'It takes a lot of patience to learn a new language.',
+                        lessons: [15]
+                    },
+                    {
+                        heading: '핵심 접속사 5총사',
+                        desc: '조건 if(~라면), 양보 even if(~하더라도) / even though(비록 ~이지만), 이유 because(~때문에), 시간 whenever(~할 때마다).',
+                        example: 'Even if it rains, I will take a walk.',
+                        lessons: [9, 10, 11, 13]
+                    },
+                    {
+                        heading: '관계부사 & 주격 관계대명사',
+                        desc: '장소를 꾸며주는 The place where ~, 사람을 꾸며주는 who, 사물을 꾸며주는 which, 둘 다 쓸 수 있는 만능 that.',
+                        example: 'I have a friend who lives in Canada.',
+                        lessons: [20, 39]
+                    },
+                    {
+                        heading: 'What절 주어 + 단수 동사 (is)',
+                        desc: 'What sets ~ apart from others is ..., What makes ~ attractive is ...처럼 What이 이끄는 명사절 주어는 단수 취급하여 is를 씁니다.',
+                        example: 'What makes that place so attractive is its cozy atmosphere.',
+                        lessons: [24, 25]
+                    },
+                    {
+                        heading: '수동태 (be + p.p.)',
+                        desc: '[be + 과거분사 (+ by 행위자)] 형태로 사물 등 동작의 대상을 주어로 내세울 때 사용합니다.',
+                        example: 'This book was written in English.',
+                        lessons: [38]
+                    },
+                    {
+                        heading: '간접의문문 (의문사 + 주어 + 동사 어순)',
+                        desc: '질문이 다른 문장 속으로 들어갈 때는 [의문사 + 주어 + 동사]의 평서문 어순을 씁니다 (what time it is, why she is late).',
+                        example: 'Do you know what time it is?',
+                        lessons: [40]
+                    },
+                    {
+                        heading: '가정법 과거 (현재 반대 상상·조언)',
+                        desc: '현재 사실과 반대되는 상상을 [If + 주어 + 과거동사, 주어 + would + 동사원형]으로 표현합니다.',
+                        example: 'If I had more time, I would travel around the world.',
+                        lessons: [42]
+                    },
+                    {
+                        heading: '원급 비교 (as ~ as) & 인과 연결 (so ~ that)',
+                        desc: 'as + 형용사/부사 원급 + as(~만큼 ...한), so + 형용사 + that + 결과(너무 ~해서 ...하다).',
+                        example: 'The session was so long that I was completely exhausted.',
+                        lessons: [43, 49]
+                    },
+                    {
+                        heading: '감정 형용사 + to부정사 (+ that절)',
+                        desc: 'glad to hear/see that ~, sorry to hear that ~ 형태로 감정의 원인을 자연스럽게 연결합니다.',
+                        example: 'I am really glad to see that my kids are healthy.',
+                        lessons: [46, 55]
+                    }
+                ]
+            },
+            {
+                id: 'nuance',
+                badge: 'PART 4',
+                color: 'purple',
+                title: '4. 실전 뉘앙스 & 어휘·전치사 포인트',
+                subtitle: '2강, 9강, 18강, 22~23강, 51~55강 핵심',
+                rules: [
+                    {
+                        heading: '감각동사 + 전치사 & 운동 기구 전치사 on',
+                        desc: 'look은 "보다", look like는 "~처럼 보이다"(18강). 운동 기구 위에서 운동할 때는 with가 아니라 전치사 on을 씁니다 (53강).',
+                        example: 'I am going to work out on the rowing machine.',
+                        lessons: [18, 53]
+                    },
+                    {
+                        heading: '장소 묘사 수동 숙어 (be located / be based in)',
+                        desc: '• be located ~ from: ~에서 얼마 거리에 위치해 있다 (22강)\n• be based in: ~에 본사/거점을 두고 있다 (23강)',
+                        example: 'It is located 10 minutes from the subway station.',
+                        lessons: [22, 23]
+                    },
+                    {
+                        heading: '헷갈리기 쉬운 품사 및 띄어쓰기 구별',
+                        desc: '• every day(부사: 매일) vs everyday(형용사: 일상적인) (52강)\n• healthy(형용사: 건강한) vs health(명사: 건강) (55강)\n• hard(부사: 열심히) vs hardly(부사: 거의 ~않는) (9강)',
+                        example: 'If you want to work in Korea, you must study Korean hard.',
+                        lessons: [9, 52, 55]
+                    },
+                    {
+                        heading: '원어민 관사 및 소유격 습관',
+                        desc: '• go to bed: 자러 갈 때는 관사 생략 (2강)\n• on the weekend: 일반적인 주말에는 the 사용 (51강)\n• for my kids: 가족을 언급할 때는 소유격 my를 함께 표기 (54강)',
+                        example: 'I\'m thinking of eating a meringue roll cake this weekend.',
+                        lessons: [2, 51, 54]
+                    }
+                ]
+            }
+        ];
+
+        let currentGrammarFilter = 'all';
+
+        function filterGrammarGuide(category) {
+            currentGrammarFilter = category;
+            document.querySelectorAll('.grammar-filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-gcat') === category;
+                btn.className = isSelected
+                    ? 'grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shrink-0 transition cursor-pointer'
+                    : 'grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer';
+            });
+            renderGrammarGuide();
+        }
+
+        function jumpToLessonNumber(num) {
+            const targetId = `lesson-${num}`;
+            const found = lessons.find(l => l.id === targetId || extractLessonNumber(l) === num);
+            if (found) {
+                document.getElementById('lessonSelect').value = found.id;
+                loadLesson(found.id);
+                switchMode('study');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(`${num}강 상세 노트로 이동했어요!`);
+            } else {
+                showToast(`${num}강 노트를 찾을 수 없어요.`);
+            }
+        }
+
+        function renderGrammarGuide() {
+            const container = document.getElementById('grammarGuideContainer');
+            if (!container) return;
+
+            const filtered = currentGrammarFilter === 'all'
+                ? GRAMMAR_GUIDE_SECTIONS
+                : GRAMMAR_GUIDE_SECTIONS.filter(s => s.id === currentGrammarFilter);
+
+            const colorStyles = {
+                indigo: { badge: 'bg-indigo-100 text-indigo-700', border: 'border-indigo-200/80', cardBg: 'bg-indigo-50/40' },
+                emerald: { badge: 'bg-emerald-100 text-emerald-700', border: 'border-emerald-200/80', cardBg: 'bg-emerald-50/40' },
+                amber: { badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200/80', cardBg: 'bg-amber-50/40' },
+                purple: { badge: 'bg-purple-100 text-purple-700', border: 'border-purple-200/80', cardBg: 'bg-purple-50/40' }
+            };
+
+            container.innerHTML = filtered.map(sec => {
+                const st = colorStyles[sec.color] || colorStyles.indigo;
+                const rulesHtml = sec.rules.map(rule => {
+                    const lessonButtons = (rule.lessons || []).map(num => `
+                        <button type="button" onclick="jumpToLessonNumber(${num})" class="inline-flex items-center gap-0.5 text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 transition cursor-pointer">
+                            <span>${num}강</span>
+                            <span>→</span>
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="${st.cardBg} border ${st.border} rounded-2xl p-3.5 sm:p-4 space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">• ${rule.heading}</h4>
+                                <div class="flex flex-wrap items-center gap-1">${lessonButtons}</div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">${rule.desc}</p>
+                            <div onclick="speakSentence('${rule.example.replace(/'/g, "\\'")}')" class="bg-white hover:bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2 cursor-pointer transition">
+                                <span class="font-en text-xs sm:text-sm font-bold text-indigo-900 break-words">${rule.example}</span>
+                                <i data-lucide="volume-2" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <section class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 space-y-3 sm:space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <span class="inline-block text-[10px] font-black px-2.5 py-0.5 rounded-full ${st.badge} mb-1">${sec.badge}</span>
+                                <h3 class="text-sm sm:text-lg font-extrabold text-slate-900">${sec.title}</h3>
+                            </div>
+                            <span class="text-[11px] sm:text-xs font-bold text-slate-400">${sec.subtitle}</span>
+                        </div>
+                        <div class="space-y-2.5 sm:space-y-3">
+                            ${rulesHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            lucide.createIcons();
         }
     </script>
 </body>
