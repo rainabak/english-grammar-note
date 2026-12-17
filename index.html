@@ -124,7 +124,6 @@
                     <option value="tenses">Part 2. 핵심 시제 7선 완벽 비교</option>
                     <option value="structure">Part 3. 문장 구조 & 연결어 확장</option>
                     <option value="nuance">Part 4. 실전 뉘앙스 & 어휘·전치사 포인트</option>
-                    <option value="all">전체 보기 (Part 1 ~ Part 4 한눈에 보기)</option>
                 </select>
                 <button onclick="navigateGrammarPart(1)" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="다음 파트">
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -2163,13 +2162,12 @@ title은 "${lessons.length + 1}강. 핵심패턴요약" 형태로 작성하고, 
         ];
 
         let currentGrammarFilter = 'verbs';
-        const GRAMMAR_PART_ORDER = ['verbs', 'tenses', 'structure', 'nuance', 'all'];
+        const GRAMMAR_PART_ORDER = ['verbs', 'tenses', 'structure', 'nuance'];
         const GRAMMAR_PART_LABELS = {
             verbs: 'Part 1. 조동사 & 기본 동사 패턴',
             tenses: 'Part 2. 핵심 시제 7선',
             structure: 'Part 3. 문장 구조 & 연결어',
-            nuance: 'Part 4. 실전 뉘앙스 & 어휘',
-            all: '전체 보기 (Part 1 ~ Part 4)'
+            nuance: 'Part 4. 실전 뉘앙스 & 어휘'
         };
 
         function filterGrammarGuide(category) {
