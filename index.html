@@ -64,8 +64,8 @@
 
     <!-- 상단 헤더 -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <!-- 1줄: 앱 타이틀 + 공유/새 문장 액션 버튼 (모바일에서 공간 확보) -->
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2 sm:py-3.5 flex flex-col gap-2.5">
+            <!-- 1줄: 앱 타이틀 + 최상위 섹션 전환 (예제 연습 vs 문법 총정리) + 액션 버튼 -->
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <div class="bg-indigo-600 text-white p-1.5 sm:p-2 rounded-xl shadow-sm shrink-0">
@@ -77,60 +77,78 @@
                     </div>
                 </div>
 
-                <!-- 모바일 전용 우측 액션 버튼 -->
-                <div class="flex sm:hidden items-center gap-1.5 shrink-0">
+                <!-- 우측 액션 버튼 -->
+                <div class="flex items-center gap-1.5 shrink-0">
                     <button onclick="openShareModal()" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer" title="공유 및 데이터 백업">
                         <i data-lucide="share-2" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="openAddModal()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-2.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1 cursor-pointer">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <button onclick="openAddModal()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold px-2.5 sm:px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         <span>새 문장</span>
                     </button>
                 </div>
             </div>
 
-            <!-- 2줄(모바일) / 우측(데스크톱): 강의 네비게이션 콤보 박스 + 데스크톱 액션 버튼 -->
-            <div class="flex items-center gap-1.5 w-full sm:w-auto">
+            <!-- 최상단 대분류 스위처: [예제 연습] vs [문법 총정리] -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                <button onclick="switchTopSection('practice')" id="top-sec-practice" class="py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                    <span>예제 연습 (1~55강)</span>
+                </button>
+                <button onclick="switchTopSection('grammar')" id="top-sec-grammar" class="py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="book-marked" class="w-4 h-4 shrink-0"></i>
+                    <span>문법 총정리</span>
+                </button>
+            </div>
+
+            <!-- 강의 네비게이션 콤보 박스 ([예제 연습] 모드에서만 표시) -->
+            <div id="lessonNavBar" class="flex items-center gap-1.5 w-full">
                 <button onclick="navigateLesson(-1)" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="이전 강의">
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
-                <select id="lessonSelect" onchange="selectLesson(this.value)" class="flex-1 min-w-0 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-2.5 sm:px-3 py-2 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:w-[230px] truncate cursor-pointer">
+                <select id="lessonSelect" onchange="selectLesson(this.value)" class="flex-1 min-w-0 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-2.5 sm:px-3 py-2 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate cursor-pointer">
                     <!-- JS로 옵션 채워짐 -->
                 </select>
                 <button onclick="navigateLesson(1)" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="다음 강의">
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
-                <button onclick="openShareModal()" class="hidden sm:flex bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="공유 및 데이터 백업">
-                    <i data-lucide="share-2" class="w-4 h-4"></i>
+            </div>
+
+            <!-- 문법 파트 네비게이션 콤보 박스 ([문법 총정리] 모드에서만 표시) -->
+            <div id="grammarNavBar" class="hidden flex items-center gap-1.5 w-full">
+                <button onclick="navigateGrammarPart(-1)" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="이전 파트">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
-                <button onclick="openAddModal()" class="hidden sm:flex bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm transition items-center gap-1 cursor-pointer shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>새 문장</span>
+                <select id="grammarPartSelect" onchange="filterGrammarGuide(this.value)" class="flex-1 min-w-0 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-2.5 sm:px-3 py-2 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate cursor-pointer">
+                    <option value="all">전체 보기 (Part 1 ~ Part 4 핵심 문법 총정리)</option>
+                    <option value="verbs">Part 1. 조동사 & 기본 동사 패턴</option>
+                    <option value="tenses">Part 2. 핵심 시제 7선 완벽 비교</option>
+                    <option value="structure">Part 3. 문장 구조 & 연결어 확장</option>
+                    <option value="nuance">Part 4. 실전 뉘앙스 & 어휘·전치사 포인트</option>
+                </select>
+                <button onclick="navigateGrammarPart(1)" class="bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 p-2 rounded-xl border border-slate-200 transition cursor-pointer shrink-0" title="다음 파트">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- 학습 모드 탭 네비게이션 -->
-        <nav class="max-w-4xl mx-auto px-1 sm:px-4 grid grid-cols-5 border-t border-slate-100">
-            <button onclick="switchMode('study')" id="tab-study" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 flex items-center justify-center gap-1 whitespace-nowrap transition">
+        <!-- 학습 모드 탭 네비게이션 ([예제 연습] 전용 4개 탭) -->
+        <nav id="practiceSubNav" class="max-w-4xl mx-auto px-1 sm:px-4 grid grid-cols-4 border-t border-slate-100">
+            <button onclick="switchMode('study')" id="tab-study" class="mode-tab py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm font-bold border-b-2 border-indigo-600 text-indigo-600 flex items-center justify-center gap-1 whitespace-nowrap transition cursor-pointer">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>1. 쉽게이해</span>
             </button>
-            <button onclick="switchMode('cards')" id="tab-cards" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
+            <button onclick="switchMode('cards')" id="tab-cards" class="mode-tab py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition cursor-pointer">
                 <i data-lucide="layers" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>2. 예문카드</span>
             </button>
-            <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
+            <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition cursor-pointer">
                 <i data-lucide="help-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>3. 복습퀴즈</span>
             </button>
-            <button onclick="switchMode('speak')" id="tab-speak" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
+            <button onclick="switchMode('speak')" id="tab-speak" class="mode-tab py-2.5 sm:py-3 px-1 sm:px-3 text-[11px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition cursor-pointer">
                 <i data-lucide="mic" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
                 <span>4. 말하기훈련</span>
-            </button>
-            <button onclick="switchMode('grammar')" id="tab-grammar" class="mode-tab py-2.5 sm:py-3 px-0.5 sm:px-2 text-[10px] sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1 whitespace-nowrap transition">
-                <i data-lucide="book-marked" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
-                <span>5. 문법총정리</span>
             </button>
         </nav>
     </header>
@@ -138,8 +156,8 @@
     <!-- 메인 콘텐츠 영역 -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-8">
         
-        <!-- 핵심 문장 배너 (모든 모드 상단에 표시) -->
-        <section class="bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-lg mb-4 sm:mb-6 relative overflow-hidden">
+        <!-- 핵심 문장 배너 ([예제 연습] 모드 상단에 표시) -->
+        <section id="heroLessonBanner" class="bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-lg mb-4 sm:mb-6 relative overflow-hidden">
             <div class="relative z-10">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div class="flex items-center gap-1.5">
@@ -469,33 +487,14 @@
         <!-- 모드 5: 1~55강 핵심 문법 총정리 (체계 지도 & 강의 바로가기) -->
         <div id="view-grammar" class="mode-view hidden space-y-4 sm:space-y-6 fade-in">
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
                             <i data-lucide="book-marked" class="w-5 h-5 text-indigo-600"></i>
                             <span>1~55강 핵심 문법 총정리 지도</span>
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">예문을 터치하면 발음이 재생되고, 강의 번호를 누르면 해당 노트로 바로 이동해요!</p>
+                        <p class="text-xs text-slate-500 mt-0.5">상단 콤보박스 또는 좌우 버튼으로 파트를 이동하고, 예문을 터치하면 발음이 재생돼요!</p>
                     </div>
-                </div>
-
-                <!-- 카테고리 필터 버튼 -->
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="grammarFilterBar">
-                    <button onclick="filterGrammarGuide('all')" data-gcat="all" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shrink-0 transition cursor-pointer">
-                        전체 4대 핵심
-                    </button>
-                    <button onclick="filterGrammarGuide('verbs')" data-gcat="verbs" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
-                        1. 조동사·동사
-                    </button>
-                    <button onclick="filterGrammarGuide('tenses')" data-gcat="tenses" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
-                        2. 핵심 시제 7선
-                    </button>
-                    <button onclick="filterGrammarGuide('structure')" data-gcat="structure" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
-                        3. 문장 구조·연결
-                    </button>
-                    <button onclick="filterGrammarGuide('nuance')" data-gcat="nuance" class="grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer">
-                        4. 실전 뉘앙스·어휘
-                    </button>
                 </div>
             </div>
 
@@ -848,35 +847,46 @@
             select.innerHTML = lessons.map(lesson => 
                 `<option value="${lesson.id}" ${lesson.id === currentLesson.id ? 'selected' : ''}>${lesson.title}</option>`
             ).join('');
-        }
-
-        function selectLesson(lessonId) {
-            const found = lessons.find(l => l.id === lessonId);
-            if (found) {
-                loadLesson(found.id);
-                switchMode('study');
-                showToast('학습 노트를 불러왔어요!');
+            const practiceBtnText = document.querySelector('#top-sec-practice span');
+            if (practiceBtnText) {
+                practiceBtnText.textContent = `예제 연습 (1~${lessons.length}강)`;
             }
         }
 
-        function navigateLesson(direction) {
+        function selectLesson(lessonId) {
+            loadLesson(lessonId);
+        }
+
+        function navigateLesson(delta) {
+            if (!lessons || lessons.length === 0) return;
             const currentIndex = lessons.findIndex(l => l.id === currentLesson.id);
-            if (currentIndex === -1) return;
-            const nextIndex = (currentIndex + direction + lessons.length) % lessons.length;
+            const nextIndex = (currentIndex + delta + lessons.length) % lessons.length;
             const nextLesson = lessons[nextIndex];
             document.getElementById('lessonSelect').value = nextLesson.id;
             loadLesson(nextLesson.id);
-            switchMode('study');
-            showToast(`${nextIndex + 1}번째 노트로 이동했어요!`);
+            showToast(`${nextIndex + 1}강으로 이동했어요!`);
         }
 
+        // ==========================================
+        // 2. 특정 강의 데이터 화면에 렌더링
+        // ==========================================
         function loadLesson(lessonId) {
-            currentLesson = lessons.find(l => l.id === lessonId) || lessons[0];
+            const found = lessons.find(l => l.id === lessonId);
+            if (!found) return;
+            currentLesson = found;
+
+            // 상태 초기화
             currentCardIndex = 0;
             isBlindWords = false;
             updateBlindButtonUI();
+            updateFavoriteUI();
+            syncSpeedItemWithCurrentLesson();
 
-            // 상단 히어로 배너 업데이트
+            // 말하기 인식 박스 숨기기
+            const heroSpeech = document.getElementById('heroSpeechResult');
+            if (heroSpeech) heroSpeech.classList.add('hidden');
+
+            // 상단 배너 업데이트
             document.getElementById('heroSentence').textContent = currentLesson.sentence;
             document.getElementById('heroLiteral').textContent = currentLesson.literalMeaning;
             document.getElementById('heroNatural').textContent = currentLesson.naturalMeaning;
@@ -891,22 +901,78 @@
             renderFlashcard();
             renderExampleList();
 
-            // 모드 3: 퀴즈 초기화
+            // 모드 3: 복습 퀴즈 초기화
             resetQuiz();
 
-            // 즐겨찾기 UI 및 말하기 훈련 동기화
-            updateFavoriteUI();
-            const speechRes = document.getElementById('heroSpeechResult');
-            if (speechRes) speechRes.classList.add('hidden');
-            syncSpeedItemWithCurrentLesson();
+            // 모드 4: 말하기 훈련 동기화
+            if (currentPracticeMode === 'speak') {
+                renderSpeedDrill();
+                renderFavoriteList();
+            }
 
             lucide.createIcons();
         }
 
         // ==========================================
-        // 3. 탭 전환 및 공통 유틸리티 (음성, 토스트)
+        // 3. 최상위 섹션 전환(예제 연습 / 문법 총정리) & 하위 탭 전환
         // ==========================================
+        let currentTopSection = 'practice';
+        let currentPracticeMode = 'study';
+
+        function switchTopSection(section) {
+            currentTopSection = section;
+            const practiceBtn = document.getElementById('top-sec-practice');
+            const grammarBtn = document.getElementById('top-sec-grammar');
+            const lessonNavBar = document.getElementById('lessonNavBar');
+            const grammarNavBar = document.getElementById('grammarNavBar');
+            const practiceSubNav = document.getElementById('practiceSubNav');
+            const heroBanner = document.getElementById('heroLessonBanner');
+
+            if (section === 'grammar') {
+                grammarBtn.className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+                practiceBtn.className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition cursor-pointer';
+
+                lessonNavBar.classList.add('hidden');
+                grammarNavBar.classList.remove('hidden');
+                practiceSubNav.classList.add('hidden');
+                heroBanner.classList.add('hidden');
+
+                document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
+                document.getElementById('view-grammar').classList.remove('hidden');
+
+                clearInterval(speedTimerInterval);
+                renderGrammarGuide();
+            } else {
+                practiceBtn.className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+                grammarBtn.className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition cursor-pointer';
+
+                grammarNavBar.classList.add('hidden');
+                lessonNavBar.classList.remove('hidden');
+                practiceSubNav.classList.remove('hidden');
+                heroBanner.classList.remove('hidden');
+
+                switchMode(currentPracticeMode);
+            }
+            lucide.createIcons();
+        }
+
         function switchMode(mode) {
+            if (mode === 'grammar') {
+                switchTopSection('grammar');
+                return;
+            }
+            currentPracticeMode = mode;
+
+            if (currentTopSection !== 'practice') {
+                currentTopSection = 'practice';
+                document.getElementById('top-sec-practice').className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-indigo-600 shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer';
+                document.getElementById('top-sec-grammar').className = 'py-2 sm:py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition cursor-pointer';
+                document.getElementById('grammarNavBar').classList.add('hidden');
+                document.getElementById('lessonNavBar').classList.remove('hidden');
+                document.getElementById('practiceSubNav').classList.remove('hidden');
+                document.getElementById('heroLessonBanner').classList.remove('hidden');
+            }
+
             document.querySelectorAll('.mode-view').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${mode}`).classList.remove('hidden');
 
@@ -922,9 +988,6 @@
             if (mode === 'speak') {
                 renderSpeedDrill();
                 renderFavoriteList();
-            } else if (mode === 'grammar') {
-                clearInterval(speedTimerInterval);
-                renderGrammarGuide();
             } else {
                 clearInterval(speedTimerInterval);
             }
@@ -970,6 +1033,18 @@
                 }
             } else {
                 playFallbackTTS(text);
+            }
+        }
+
+        function playFallbackTTS(text) {
+            try {
+                const encoded = encodeURIComponent(text);
+                const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encoded}`);
+                audio.play()
+                    .then(() => showToast('🔊 원어민 발음을 재생합니다.'))
+                    .catch(() => showToast('이 브라우저 환경에서는 음성 재생이 제한되어 있어요.'));
+            } catch (e) {
+                showToast('이 브라우저 환경에서는 음성 재생이 제한되어 있어요.');
             }
         }
 
@@ -2088,16 +2163,31 @@ title은 "${lessons.length + 1}강. 핵심패턴요약" 형태로 작성하고, 
         ];
 
         let currentGrammarFilter = 'all';
+        const GRAMMAR_PART_ORDER = ['all', 'verbs', 'tenses', 'structure', 'nuance'];
+        const GRAMMAR_PART_LABELS = {
+            all: '전체 보기 (Part 1 ~ Part 4)',
+            verbs: 'Part 1. 조동사 & 기본 동사 패턴',
+            tenses: 'Part 2. 핵심 시제 7선',
+            structure: 'Part 3. 문장 구조 & 연결어',
+            nuance: 'Part 4. 실전 뉘앙스 & 어휘'
+        };
 
         function filterGrammarGuide(category) {
             currentGrammarFilter = category;
-            document.querySelectorAll('.grammar-filter-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-gcat') === category;
-                btn.className = isSelected
-                    ? 'grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shrink-0 transition cursor-pointer'
-                    : 'grammar-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0 transition cursor-pointer';
-            });
+            const selectEl = document.getElementById('grammarPartSelect');
+            if (selectEl && selectEl.value !== category) {
+                selectEl.value = category;
+            }
             renderGrammarGuide();
+        }
+
+        function navigateGrammarPart(delta) {
+            const currentIdx = GRAMMAR_PART_ORDER.indexOf(currentGrammarFilter);
+            const nextIdx = (currentIdx + delta + GRAMMAR_PART_ORDER.length) % GRAMMAR_PART_ORDER.length;
+            const nextCat = GRAMMAR_PART_ORDER[nextIdx];
+            filterGrammarGuide(nextCat);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`${GRAMMAR_PART_LABELS[nextCat]}로 이동했어요!`);
         }
 
         function jumpToLessonNumber(num) {
@@ -2106,6 +2196,7 @@ title은 "${lessons.length + 1}강. 핵심패턴요약" 형태로 작성하고, 
             if (found) {
                 document.getElementById('lessonSelect').value = found.id;
                 loadLesson(found.id);
+                switchTopSection('practice');
                 switchMode('study');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 showToast(`${num}강 상세 노트로 이동했어요!`);
