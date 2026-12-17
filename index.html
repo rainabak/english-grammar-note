@@ -615,14 +615,17 @@
         메시지
     </div>
 
-    <!-- 분리된 학습 문장 데이터 파일 로드 (Git 배포 시 lessons.js만 수정하여 문장 추가 가능) -->
-    <script src="./lessons.js"></script>
+    <!-- 파트별로 분리된 학습 문장 데이터 파일 로드 (새 문장은 part4-my-daily.js에만 추가!) -->
+    <script src="./lessons/part1-basic.js"></script>
+    <script src="./lessons/part2-places.js"></script>
+    <script src="./lessons/part3-grammar-speaking.js"></script>
+    <script src="./lessons/part4-my-daily.js"></script>
 
     <script>
         // ==========================================
         // 1. 학습 데이터 로드 및 로컬 스토리지 동기화
         // ==========================================
-        // 외부 lessons.js 로드가 제한되는 특수 환경(미리보기 등)을 위한 최소 비상용 데이터
+        // 외부 lessons/*.js 로드가 제한되는 특수 환경(미리보기 등)을 위한 최소 비상용 데이터
         const fallbackLessons = [
             {
                 id: 'lesson-1',
