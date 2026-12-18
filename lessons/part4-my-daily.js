@@ -301,5 +301,78 @@ window.INITIAL_LESSONS.push(
                 explanation: '완벽해요! 형용사 healthy가 be동사 are 뒤에 와서 "건강하다"라는 뜻을 만듭니다.'
             }
         ]
+    },
+    {
+        id: 'lesson-56',
+        title: '56강. [내일상] I got so exhausted that I just zoned out on the stair climber.',
+        sentence: 'I was working out at the gym, and I got so exhausted that I just zoned out on the stair climber and came down.',
+        literalMeaning: '나는 헬스장에서 운동하고 있었고, 너무 기진맥진해져서 천국의 계단 기구 위에서 그저 멍때리다가 내려왔다.',
+        naturalMeaning: '헬스장에서 운동하다가 너무 피곤해서 천국의 계단 기구 위에서 멍~ 때리다가 그냥 내려왔어요.',
+        words: [
+            { word: 'was working out', meaning: '운동하고 있었다', desc: '36강 과거진행형 (was + ~ing)' },
+            { word: 'so exhausted that', meaning: '너무 기진맥진해서 ~하다', desc: '49강 인과 연결 (so + 형용사 + that)' },
+            { word: 'zoned out', meaning: '멍~ 때렸다', desc: 'zone out의 과거형 (넋 놓고 멍해지다)' },
+            { word: 'on the stair climber', meaning: '천국의 계단 기구 위에서', desc: '53강 기구 운동 전치사 on + stair climber' },
+            { word: 'came down', meaning: '내려왔다', desc: 'come down의 과거형' }
+        ],
+        chunks: [
+            { en: 'I was working out at the gym,', ko: '헬스장에서 운동을 하고 있었는데,' },
+            { en: 'and I got so exhausted that', ko: '너무 녹초가 되어서' },
+            { en: 'I just zoned out on the stair climber', ko: '천국의 계단 기구 위에서 그저 멍때리다가' },
+            { en: 'and came down.', ko: '그냥 내려왔어요.' }
+        ],
+        chunkSummary: '헬스장에서 운동하고 있었는데 / 너무 녹초가 되어서 / 천국의 계단 기구 위에서 그저 멍때리다가 / 내려왔어요 → 36강(과거진행형), 49강(so~that), 53강(전치사 on)을 한 문장에 녹여낸 최고의 회화 에피소드예요!',
+        grammarPoints: [
+            {
+                title: '① zone out = 멍~ 때리다 (원어민 초빈출 구동사)',
+                content: '피곤하거나 지루해서 머리가 멍해지고 넋을 놓을 때 원어민들은 **zone out**을 씁니다. 과거형은 **zoned out**이에요.\n• Sorry, I zoned out for a second. (미안, 잠깐 멍때렸어.)'
+            },
+            {
+                title: '② 천국의 계단 = the stair climber (또는 the StairMaster)',
+                content: '헬스장의 계단 오르기 기구는 영어로 **the stair climber**라고 하며, 기구 위에 올라타는 것이므로 전치사 **on**(`on the stair climber`)을 짝꿍으로 씁니다.'
+            },
+            {
+                title: '③ 36강 + 49강 문법 결합 복습!',
+                content: '• **was working out**: 과거 특정 순간에 운동하고 있던 배경 행동 (과거진행형)\n• **got so exhausted that ~**: 너무 녹초가 되어서 ~했다 (원인과 결과 연결)'
+            }
+        ],
+        structure: [
+            { role: '배경 행동 (36강 과거진행)', en: 'I was working out at the gym,', ko: '헬스장에서 운동하고 있었는데,' },
+            { role: '원인 강조 (49강 so ~ that)', en: 'and I got so exhausted that', ko: '너무 기진맥진해서' },
+            { role: '결과 행동 (53강 on + 기구)', en: 'I just zoned out on the stair climber and came down.', ko: '천국의 계단에서 멍때리다가 내려왔다.' }
+        ],
+        keyPattern: {
+            formula: 'I was working out ~, and I got so exhausted that I just zoned out on [기구].',
+            desc: '⭐ 오픽(OPIc) & 회화 만능 에피소드! "여가 활동 중 예상치 못한 문제(Have you ever encountered an unexpected problem during a leisure activity?)" 질문에 그대로 써먹을 수 있는 실전 답변입니다.'
+        },
+        examples: [
+            { en: 'I was working out at the gym, and I got so exhausted that I just zoned out on the stair climber and came down.', ko: '헬스장에서 운동하다가 너무 피곤해서 천국의 계단 위에서 멍때리다가 그냥 내려왔어요.' },
+            { en: 'Sorry, I was so tired that I zoned out for a minute.', ko: '죄송해요, 너무 피곤해서 잠깐 멍때렸어요.' },
+            { en: 'I got on the stair climber, but I ran out of energy right away.', ko: '천국의 계단에 올라갔는데 바로 체력이 방전됐어요.' },
+            { en: 'To be honest, I overestimated my stamina that day.', ko: '솔직히 말하면, 그날 제 체력을 너무 과대평가했어요.' }
+        ],
+        quizzes: [
+            {
+                question: '원어민 회화에서 "멍~ 때리다"를 뜻하는 구동사로 빈칸에 알맞은 것은? "I was so tired that I ______ out."',
+                hint: '힌트: zone out의 과거형이에요.',
+                options: ['zoned', 'zoomed', 'zeroed'],
+                answerIndex: 0,
+                explanation: '정답은 zoned! "zone out"은 피곤하거나 넋이 나가 멍때린다는 뜻의 필수 표현입니다.'
+            },
+            {
+                question: '"천국의 계단 기구 위에서"를 영어로 바르게 표현한 것은?',
+                hint: '힌트: 운동 기구를 탈 때는 전치사 on을 써요.',
+                options: ['on the stair climber', 'with the stair climber', 'at the stair climber'],
+                answerIndex: 0,
+                explanation: '정답은 on the stair climber! 운동 기구 앞에는 전치사 on을 사용합니다.'
+            },
+            {
+                question: '빈칸에 알맞은 짝꿍 단어는? "I got ______ exhausted that I couldn\'t do anything."',
+                hint: '힌트: [so + 형용사 + that ~] 공식을 떠올려 보세요.',
+                options: ['so', 'very', 'such'],
+                answerIndex: 0,
+                explanation: '완벽해요! [so + 형용사 + that ~]로 "너무 ~해서 ...하다"를 연결합니다.'
+            }
+        ]
     }
 );
